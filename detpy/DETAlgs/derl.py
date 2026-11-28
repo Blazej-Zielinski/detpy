@@ -4,6 +4,8 @@ from detpy.DETAlgs.methods.methods_de import selection, crossing
 from detpy.DETAlgs.methods.methods_derl import derl_mutation
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints
+from detpy.models.enums.optimization import OptimizationType
+import numpy as np
 
 
 class DERL(BaseAlg):
@@ -31,9 +33,34 @@ class DERL(BaseAlg):
         self.crossover_rate = params.crossover_rate  # Cr
         self.crossing_type = params.crossing_type
 
+        self._successful_mutations_last_epoch = 0
+        self._current_f = []
+
+    def get_monitor_metrics(self) -> dict:
+        """Return DERL metrics that change during a run."""
+        return {
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+            "f_mean": float(np.mean(self._current_f)) if len(self._current_f) else 0.0,
+            "f_std": float(np.std(self._current_f)) if len(self._current_f) else 0.0,
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
+        self._current_f = []
         # New population after mutation
-        v_pop = derl_mutation(self._pop)
+        v_pop = derl_mutation(self._pop, self._current_f)
 
         # Apply boundary constrains on population in place
         fix_boundary_constraints(v_pop, self.boundary_constraints_fun)
@@ -46,6 +73,7 @@ class DERL(BaseAlg):
 
         # Select new population
         new_pop = selection(self._pop, u_pop)
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         # Override data
         self._pop = new_pop

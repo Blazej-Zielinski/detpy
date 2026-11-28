@@ -7,11 +7,13 @@ from detpy.models.enums.optimization import OptimizationType
 from detpy.models.enums.mutation import mutation_rand_1
 
 
-def delb_mutation(population: Population):
+def delb_mutation(population: Population, f_values=None):
     members = population.members.tolist()
     drew_members = [random.sample(members, 3) for _ in range(population.size)]
     drew_fs = [random.uniform(-1, -0.4) if random.random() < 0.5 else random.uniform(0.4, 1)
                for _ in range(population.size)]
+    if f_values is not None:
+        f_values.extend(drew_fs)
 
     new_members = [mutation_rand_1(selected_members, f)
                    for selected_members, f in zip(drew_members, drew_fs)]

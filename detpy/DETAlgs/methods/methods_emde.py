@@ -6,13 +6,15 @@ from detpy.models.member import Member
 from detpy.models.population import Population
 
 
-def em_mutation_ind(best_member: Member, better_member: Member, worst_member: Member):
+def em_mutation_ind(best_member: Member, better_member: Member, worst_member: Member, f_values=None):
     """
         Formula: v_i = x_c + F1(x_best - x_better) + F2(x_best - x_worst) + F3(x_better - x_worst)
     """
     new_member = copy.deepcopy(best_member)
 
     fs = np.random.uniform(size=3)
+    if f_values is not None:
+        f_values.extend(float(value) for value in fs)
     w1, w2, w3 = get_weights()
 
     member_c = best_member.chromosomes * w1 + better_member.chromosomes * w2 + worst_member.chromosomes * w3
@@ -24,11 +26,11 @@ def em_mutation_ind(best_member: Member, better_member: Member, worst_member: Me
     return new_member
 
 
-def em_mutation(population: Population):
+def em_mutation(population: Population, f_values=None):
     new_members = []
     for _ in range(population.size):
         selected_members = random.sample(population.members.tolist(), 3)
-        new_member = em_mutation_ind(selected_members[0], selected_members[1], selected_members[2])
+        new_member = em_mutation_ind(selected_members[0], selected_members[1], selected_members[2], f_values)
         new_members.append(new_member)
 
     new_population = Population(
