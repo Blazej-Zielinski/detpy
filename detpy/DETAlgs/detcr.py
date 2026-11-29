@@ -376,6 +376,7 @@ class DETCR(BaseAlg):
             "f_std": float(np.std(self._last_mutation_factories)) if self._last_mutation_factories else 0.0,
             "cr_mean": float(np.mean(self._last_crossover_rates)) if self._last_crossover_rates else 0.0,
             "cr_std": float(np.std(self._last_crossover_rates)) if self._last_crossover_rates else 0.0,
+            "successful_mutations": self._successful_mutations_last_epoch,
             "successful_mutations_rate": (
                 self._successful_mutations_last_epoch / self.population_size
                 if self.population_size > 0
@@ -417,7 +418,6 @@ class DETCR(BaseAlg):
 
         # Select new population
         new_pop = selection(self._pop, u_pop)
-        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         self.adapting_triangular_distribution(mutation_factories)
 
