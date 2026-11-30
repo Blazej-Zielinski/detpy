@@ -3,7 +3,7 @@ from typing import Optional, Callable, List
 
 from detpy.DETAlgs.population_reduction.linear_population_size_reduction import LinearPopulationSizeReduction
 from detpy.DETAlgs.population_reduction.population_size_reduction_strategy import PopulationSizeReductionStrategy
-from detpy.models.enums.ilshade_p_update import ILShadePUpdateStrategy
+from detpy.models.enums.p_update_strategy import PUpdateStrategy
 from detpy.models.enums.basevectorschema import BaseVectorSchema
 from detpy.models.enums.crossingtype import CrossingType
 from detpy.models.enums.derivative_method import DerivativeMethod
@@ -180,7 +180,7 @@ class LShadeData(BaseData):
 
 
 @dataclass
-class DLShadeData(BaseData):
+class DShadeData(BaseData):
     minimum_population_size: int = 5
     memory_size: int = 5
     best_member_percentage: float = 0.2
@@ -195,7 +195,8 @@ class ILShadeData(BaseData):
     memory_size: int = 6
     p_max: float = 0.2
     p_min: float = 0.1
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.DECREASING
+    # Eq. (1) in Brest et al. (2016): p grows from p_min to p_max with nfes.
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
 
 
 @dataclass
@@ -205,7 +206,7 @@ class JSOData(BaseData):
     memory_size: int = 5
     p_max: float = 0.25
     p_min: float = 0.125
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.INCREASING
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
 
 
 @dataclass
@@ -215,7 +216,7 @@ class JSOEData(BaseData):
     memory_size: int = 5
     p_max: float = 0.25
     p_min: float = 0.125
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.INCREASING
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
     # jSOe0501, the strongest variant in Bujok and Poláková (2019).
     ps: float = 0.5
     pb: float = 0.1
@@ -228,7 +229,7 @@ class JSOAData(BaseData):
     memory_size: int = 5
     p_max: float = 0.25
     p_min: float = 0.125
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.INCREASING
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
     # Fraction of the worse archive members that may be replaced. 0.2 and 0.4
     # were the strongest settings in Bujok (2024).
     ap: float = 0.2
@@ -242,7 +243,7 @@ class JSOAEData(BaseData):
     memory_size: int = 5
     p_max: float = 0.25
     p_min: float = 0.125
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.INCREASING
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
     ap: float = 0.2
     archive_ratio: float = 2.6
     ps: float = 0.5
@@ -256,7 +257,7 @@ class MJSOData(BaseData):
     memory_size: int = 5
     p_max: float = 0.25
     p_min: float = 0.125
-    p_update_strategy: ILShadePUpdateStrategy = ILShadePUpdateStrategy.INCREASING
+    p_update_strategy: PUpdateStrategy = PUpdateStrategy.INCREASING
     m: float = 6.0
 
 

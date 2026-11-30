@@ -13,7 +13,7 @@ from detpy.DETAlgs.random.index_generator import IndexGenerator
 from detpy.DETAlgs.random.random_value_generator import RandomValueGenerator
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints_with_parent
-from detpy.models.enums.ilshade_p_update import ILShadePUpdateStrategy
+from detpy.models.enums.p_update_strategy import PUpdateStrategy
 from detpy.models.enums.optimization import OptimizationType
 
 from detpy.models.population import Population
@@ -87,7 +87,12 @@ class ILSHADE(BaseAlg):
         self._p_max = params.p_max
         self._p_min = params.p_min
         self._p_update_strategy = params.p_update_strategy
-        self._p = self._p_max
+        # Eq. (1): at nfes=0, increasing starts at p_min; decreasing starts at p_max.
+        self._p = (
+            self._p_min
+            if self._p_update_strategy == PUpdateStrategy.INCREASING
+            else self._p_max
+        )
         self._k_index = 0
 
         self._successCr = []
@@ -121,7 +126,7 @@ class ILSHADE(BaseAlg):
         - DECREASING: linear decrease from p_max to p_min.
         - INCREASING: linear increase from p_min to p_max.
         """
-        if self._p_update_strategy == ILShadePUpdateStrategy.DECREASING:
+        if self._p_update_strategy == PUpdateStrategy.DECREASING:
             self._p = self._p_max - ((self._p_max - self._p_min) / self.nfe_max) * self.nfe
         else:
             self._p = ((self._p_max - self._p_min) / self.nfe_max) * self.nfe + self._p_min
@@ -182,46 +187,42 @@ class ILSHADE(BaseAlg):
 
     def _selection(self, origin_population, modified_population, ftable, cr_table):
         """
-        Perform the selection step for the iL-SHADE algorithm.
+        Selection (Algorithm 3):
 
-        Selects members for the next generation based on fitness values.
-        If the trial vector is better than the target vector, it replaces the target
-        and the replaced vector is stored in the archive together with successful F and Cr values.
-
-        Parameters:
-        - origin_population (Population): The original population before selection.
-        - modified_population (Population): The trial population after mutation and crossover.
-        - ftable (List[float]): Scaling factors used during mutation.
-        - cr_table (List[float]): Crossover rates used during crossover.
-
-        Returns:
-        - Population: A new population containing the selected members for the next generation.
+        - replace parent when trial is not worse (f(u) <= f(x) for minimization)
+        - store in archive / SF / SCR only on strict improvement (f(u) < f(x))
         """
         optimization = origin_population.optimization
         new_members = []
 
         if optimization == OptimizationType.MINIMIZATION:
-            is_better = lambda orig, mod: mod.fitness_value < orig.fitness_value
+            accepts = lambda orig, mod: mod.fitness_value <= orig.fitness_value
+            is_strict_improvement = lambda orig, mod: mod.fitness_value < orig.fitness_value
             diff = lambda orig, mod: orig.fitness_value - mod.fitness_value
         else:
-            is_better = lambda orig, mod: mod.fitness_value > orig.fitness_value
+            accepts = lambda orig, mod: mod.fitness_value >= orig.fitness_value
+            is_strict_improvement = lambda orig, mod: mod.fitness_value > orig.fitness_value
             diff = lambda orig, mod: mod.fitness_value - orig.fitness_value
 
+        successful_count = 0
         for i in range(origin_population.size):
             orig = origin_population.members[i]
             mod = modified_population.members[i]
 
-            if not is_better(orig, mod):
+            if not accepts(orig, mod):
                 new_members.append(copy.deepcopy(orig))
                 continue
 
-            self._successful_mutations_last_epoch += 1
-            self._archive.append(copy.deepcopy(orig))
-            self._successF.append(ftable[i])
-            self._successCr.append(cr_table[i])
-            self._difference_fitness_success.append(diff(orig, mod))
+            if is_strict_improvement(orig, mod):
+                self._archive.append(copy.deepcopy(orig))
+                self._successF.append(ftable[i])
+                self._successCr.append(cr_table[i])
+                self._difference_fitness_success.append(diff(orig, mod))
+                successful_count += 1
+
             new_members.append(copy.deepcopy(mod))
 
+        self._successful_mutations_last_epoch = successful_count
         return Population.with_new_members(origin_population, new_members)
 
     def update_memory(self, success_f: List[float], success_cr: List[float], difference_fitness_success: List[float]):
@@ -229,23 +230,22 @@ class ILSHADE(BaseAlg):
         Update historical memory for F and Cr based on successful trial vectors.
 
         iL-SHADE uses the average of the weighted Lehmer mean and the previous memory value.
-        Terminal Cr values are reset to 0.0 instead of being kept as a special marker.
-
-        Parameters:
-        - success_f (List[float]): Scaling factors that led to better trial vectors.
-        - success_cr (List[float]): Crossover rates that led to better trial vectors.
-        - difference_fitness_success (List[float]): Absolute fitness improvements of successful trials.
+        A negative MCR entry is terminal: the next CR drawn from this slot is 0.
         """
         if len(success_f) == 0 or len(success_cr) == 0:
             return
 
         total = np.sum(difference_fitness_success)
-        weights = difference_fitness_success / total
+        if np.isclose(total, 0.0, atol=self._EPSILON):
+            weights = np.full(len(difference_fitness_success), 1.0 / len(difference_fitness_success))
+        else:
+            weights = np.asarray(difference_fitness_success, dtype=float) / total
         old_cr = self._memory_Cr[self._k_index]
         old_f = self._memory_F[self._k_index]
 
-        if old_cr < 0 or np.max(success_cr) == 0 or np.isclose(total, 0.0, atol=self._EPSILON):
-            self._memory_Cr[self._k_index] = 0.0
+        # Terminal marker (paper ⊥): next CR drawn from this slot is forced to 0.
+        if old_cr < 0 or np.max(success_cr) == 0:
+            self._memory_Cr[self._k_index] = -1.0
         else:
             cr_new = MathFunctions.calculate_lehmer_mean(np.array(success_cr), weights, p=2)
             cr_new = np.clip((cr_new + old_cr) / 2, 0, 1)
@@ -359,12 +359,13 @@ class ILSHADE(BaseAlg):
     def get_monitor_metrics(self) -> dict:
         """Return iL-SHADE metrics that change during a run."""
         evaluated_population_size = self._population_size_last_epoch
+        valid_cr = self._memory_Cr[self._memory_Cr >= 0]
         return {
             "population_size": self._pop.size,
             "memory_f_mean": float(np.mean(self._memory_F)),
             "memory_f_std": float(np.std(self._memory_F)),
-            "memory_cr_mean": float(np.mean(self._memory_Cr)),
-            "memory_cr_std": float(np.std(self._memory_Cr)),
+            "memory_cr_mean": float(np.mean(valid_cr)) if len(valid_cr) > 0 else 0.0,
+            "memory_cr_std": float(np.std(valid_cr)) if len(valid_cr) > 0 else 0.0,
             "successful_mutations": self._successful_mutations_last_epoch,
             "successful_mutations_rate": (
                 self._successful_mutations_last_epoch / evaluated_population_size

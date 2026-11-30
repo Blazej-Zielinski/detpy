@@ -6,7 +6,7 @@ import numpy as np
 from detpy.DETAlgs.archive_reduction.archive_reduction import ArchiveReduction
 from detpy.DETAlgs.base import BaseAlg
 from detpy.DETAlgs.crossover_methods.binomial_crossover import BinomialCrossover
-from detpy.DETAlgs.data.alg_data import DLShadeData
+from detpy.DETAlgs.data.alg_data import DShadeData
 from detpy.DETAlgs.math.math_functions import MathFunctions
 from detpy.DETAlgs.mutation_methods.current_to_pbest_1 import MutationCurrentToPBest1
 from detpy.DETAlgs.random.index_generator import IndexGenerator
@@ -18,14 +18,14 @@ from detpy.models.enums.optimization import OptimizationType
 from detpy.models.population import Population
 
 
-class DLSHADE(BaseAlg):
+class DSHADE(BaseAlg):
     """
         D-SHADE
 
-        L-SHADE whose linear population-size reduction is replaced by the dynamic
+        SHADE / L-SHADE whose linear population-size reduction is replaced by the dynamic
         reduction of Brest and Sepesy Maučec (2008). Mutation,
         crossover, selection and the success-history memory of F and CR stay as
-        in L-SHADE.
+        in SHADE.
 
         The reduction, called dynNP-DE in that paper, uses pmax population sizes
         and performs pmax - 1 cuts. The size only decreases, and each cut sets
@@ -55,8 +55,8 @@ class DLSHADE(BaseAlg):
         https://doi.org/10.1109/cec.2014.6900380
     """
 
-    def __init__(self, params: DLShadeData, db_conn=None, db_auto_write=True, db_writing_interval=5000, verbose=False, monitor=None):
-        super().__init__(DLSHADE.__name__, params, db_conn, db_auto_write, db_writing_interval, verbose, monitor)
+    def __init__(self, params: DShadeData, db_conn=None, db_auto_write=True, db_writing_interval=5000, verbose=False, monitor=None):
+        super().__init__(DSHADE.__name__, params, db_conn, db_auto_write, db_writing_interval, verbose, monitor)
 
         ParameterValidator.int_min(
             params.memory_size,
@@ -432,7 +432,7 @@ class DLSHADE(BaseAlg):
         return f_table, cr_table, the_bests_to_select
 
     def get_monitor_metrics(self) -> dict:
-        """Return DL-SHADE metrics that change during a run."""
+        """Return D-SHADE metrics that change during a run."""
         valid_cr = self._memory_Cr[~np.isnan(self._memory_Cr)]
         evaluated_population_size = self._population_size_last_epoch
         return {

@@ -12,7 +12,7 @@ from detpy.DETAlgs.random.index_generator import IndexGenerator
 from detpy.DETAlgs.random.random_value_generator import RandomValueGenerator
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints_with_parent
-from detpy.models.enums.ilshade_p_update import ILShadePUpdateStrategy
+from detpy.models.enums.p_update_strategy import PUpdateStrategy
 from detpy.models.enums.optimization import OptimizationType
 
 from detpy.models.population import Population
@@ -147,7 +147,7 @@ class MJSO(BaseAlg):
         Default (increasing):
             p = ((p_max - p_min) / max_nfes) * nfes + p_min
         """
-        if self._p_update_strategy == ILShadePUpdateStrategy.DECREASING:
+        if self._p_update_strategy == PUpdateStrategy.DECREASING:
             self._p = self._p_max - ((self._p_max - self._p_min) / self.nfe_max) * self.nfe
         else:
             self._p = ((self._p_max - self._p_min) / self.nfe_max) * self.nfe + self._p_min
