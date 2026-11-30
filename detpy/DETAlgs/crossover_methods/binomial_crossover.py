@@ -57,7 +57,7 @@ class BinomialCrossover:
         Parameters:
         - origin_population (Population): The original population before crossover.
         - mutated_population (Population): The population after mutation.
-        - cr_table (List[float]): List of crossover rates for each individual.
+        - cr_table (list[float]): List of crossover rates for each individual.
 
         Returns:
         - Population: A new population created by applying crossover to the original and mutated populations.

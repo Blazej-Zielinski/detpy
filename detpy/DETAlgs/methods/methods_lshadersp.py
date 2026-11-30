@@ -1,4 +1,3 @@
-from typing import List
 
 import numpy as np
 
@@ -30,7 +29,7 @@ def archive_reduction(archive: list[Member], archive_size: int,
         del archive[archive_size:]
 
 
-def rank_selection(members: List[Member], k: float = 1.0,
+def rank_selection(members: list[Member], k: float = 1.0,
                    optimization: OptimizationType = OptimizationType.MINIMIZATION) -> (int, int):
     """
     Choose two random members from the population using rank selection.

@@ -1,5 +1,4 @@
 import copy
-from typing import List
 
 import numpy as np
 
@@ -143,9 +142,9 @@ class JSOA(BaseAlg):
 
     def mutate(self,
                population: Population,
-               the_best_to_select_table: List[int],
-               f_table: List[float],
-               fw_table: List[float]
+               the_best_to_select_table: list[int],
+               f_table: list[float],
+               fw_table: list[float]
                ) -> Population:
         """
         Perform mutation using current-to-pBest-w/1.
@@ -249,7 +248,7 @@ class JSOA(BaseAlg):
         replace_at = len(self._archive) - worse_count + offset
         self._archive[replace_at] = stored
 
-    def update_memory(self, success_f: List[float], success_cr: List[float], difference_fitness_success: List[float]):
+    def update_memory(self, success_f: list[float], success_cr: list[float], difference_fitness_success: list[float]):
         """
         Update historical memory for F and Cr using the average of weighted Lehmer mean and previous value.
         """

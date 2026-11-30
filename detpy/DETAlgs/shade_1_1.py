@@ -1,5 +1,4 @@
 import copy
-from typing import List
 
 import numpy as np
 
@@ -80,16 +79,16 @@ class SHADE_1_1(BaseAlg):
 
     def mutate(self,
                population: Population,
-               the_best_to_select_table: List[int],
-               f_table: List[float]
+               the_best_to_select_table: list[int],
+               f_table: list[float]
                ) -> Population:
         """
         Perform mutation step for the population in SHADE.
 
         Parameters:
         - population (Population): The population to mutate.
-        - the_best_to_select_table (List[int]): List of the number of the best members to select.
-        - f_table (List[float]): List of scaling factors for mutation.
+        - the_best_to_select_table (list[int]): List of the number of the best members to select.
+        - f_table (list[float]): List of scaling factors for mutation.
 
         Returns: A new Population with mutated members.
         """
@@ -124,16 +123,16 @@ class SHADE_1_1(BaseAlg):
         new_population = Population.with_new_members(population, new_members)
         return new_population
 
-    def selection(self, origin_population: Population, modified_population: Population, ftable: List[float],
-                  cr_table: List[float]):
+    def selection(self, origin_population: Population, modified_population: Population, ftable: list[float],
+                  cr_table: list[float]):
         """
         Perform selection operation for the population.
 
         Parameters:
         - origin_population (Population): The original population.
         - modified_population (Population): The modified population
-        - ftable (List[float]): List of scaling factors for mutation.
-        - cr_table (List[float]): List of crossover rates.
+        - ftable (list[float]): List of scaling factors for mutation.
+        - cr_table (list[float]): List of crossover rates.
 
         Returns: A new population with the selected members.
         """
@@ -166,14 +165,14 @@ class SHADE_1_1(BaseAlg):
         new_population = Population.with_new_members(origin_population, new_members)
         return new_population
 
-    def update_memory(self, success_f: List[float], success_cr: List[float], difference_fitness_success: List[float]):
+    def update_memory(self, success_f: list[float], success_cr: list[float], difference_fitness_success: list[float]):
         """
         Update the memory for the crossover rates and scaling factors based on the success of the trial vectors.
 
         Parameters:
-        - success_f (List[float]): List of scaling factors that led to better trial vectors.
-        - success_cr (List[float]): List of crossover rates that led to better trial vectors.
-        - difference_fitness_success (List[float]): List of differences in objective function values (|f(u_k, G) - f(x_k, G)|).
+        - success_f (list[float]): List of scaling factors that led to better trial vectors.
+        - success_cr (list[float]): List of crossover rates that led to better trial vectors.
+        - difference_fitness_success (list[float]): List of differences in objective function values (|f(u_k, G) - f(x_k, G)|).
         """
         if len(success_f) > 0 and len(success_cr) > 0:
             total = np.sum(difference_fitness_success)
@@ -207,9 +206,9 @@ class SHADE_1_1(BaseAlg):
         the best members from the population for one factor.
 
         Returns:
-        - f_table (List[float]): List of scaling factors for mutation.
-        - cr_table (List[float]): List of crossover rates.
-        - the_bests_to_select (List[int]): List of the number of the best members to possibly select.
+        - f_table (list[float]): List of scaling factors for mutation.
+        - cr_table (list[float]): List of crossover rates.
+        - the_bests_to_select (list[int]): List of the number of the best members to possibly select.
         """
         f_table = []
         cr_table = []

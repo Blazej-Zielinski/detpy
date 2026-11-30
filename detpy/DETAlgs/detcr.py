@@ -1,6 +1,5 @@
 import copy
 import random
-from typing import List
 
 import numpy as np
 from scipy.optimize import minimize
@@ -121,7 +120,7 @@ class DETCR(BaseAlg):
         new_member.chromosomes = base_member.chromosomes + (member1.chromosomes - member2.chromosomes) * f
         return new_member
 
-    def mutation(self, population: Population, f: List):
+    def mutation(self, population: Population, f: list):
         new_members = []
         for i in range(population.size):
             selected_members = random.sample(population.members.tolist(), 3)
@@ -192,7 +191,7 @@ class DETCR(BaseAlg):
 
         return new_member, mutation_success_count, no_change_counter
 
-    def crossing(self, origin_population: Population, mutated_population: Population, cr_list: List,
+    def crossing(self, origin_population: Population, mutated_population: Population, cr_list: list,
                  linear_recombination):
         if origin_population.size != mutated_population.size:
             print("Binomial_crossing: populations have different sizes")
@@ -320,7 +319,7 @@ class DETCR(BaseAlg):
                             self.max_crossover_rate - self.med_crossover_rate))
         return mutation_factories.tolist(), crossover_rates.tolist()
 
-    def adapting_triangular_distribution(self, mutation_factories: List):
+    def adapting_triangular_distribution(self, mutation_factories: list):
         if self.success_evo_cr >= self.number_of_success_crossover_rate:
             self.success_evo_cr = 0
 
