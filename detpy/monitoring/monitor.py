@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Dict, Optional
+from typing import Optional
 
 
 @dataclass
@@ -51,7 +51,7 @@ class Monitor(ABC):
     def log_epoch(
             self,
             data: EpochData,
-            metrics: Optional[Dict[str, float]] = None,
+            metrics: Optional[dict[str, float]] = None,
     ):
         """
         Called after every completed epoch.

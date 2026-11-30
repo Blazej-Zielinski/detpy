@@ -1,6 +1,5 @@
 import copy
 import random
-from typing import List
 
 import numpy as np
 
@@ -185,14 +184,14 @@ class SPS_LSHADE_EIG(BaseAlg):
         self._learning_rate = max(self._learning_rate, 1e-5)
         self._cov_matrix = (1 - self._learning_rate) * self._cov_matrix + self._learning_rate * new_cov
 
-    def _mutate(self, population: Population, the_best_to_select_table: List[int], f_table: List[float]) -> Population:
+    def _mutate(self, population: Population, the_best_to_select_table: list[int], f_table: list[float]) -> Population:
         """
         Perform mutation step for the population in SPS-L-SHADE-EIG.
 
         Parameters:
         - population (Population): The population to mutate.
-        - the_best_to_select_table (List[int]): List of the number of the best members to select.
-        - f_table (List[float]): List of scaling factors for mutation.
+        - the_best_to_select_table (list[int]): List of the number of the best members to select.
+        - f_table (list[float]): List of scaling factors for mutation.
 
         Returns: A new Population with mutated members.
         """
@@ -230,17 +229,17 @@ class SPS_LSHADE_EIG(BaseAlg):
             self._archive_sps.pop(0)
         self._archive_sps.append(member)
 
-    def _selection(self, origin_population: Population, modified_population: Population, ftable: List[float],
-                   cr_table: List[float], er_table: List[float]) -> Population:
+    def _selection(self, origin_population: Population, modified_population: Population, ftable: list[float],
+                   cr_table: list[float], er_table: list[float]) -> Population:
         """
         Perform selection operation for the population.
 
         Parameters:
         - origin_population (Population): The original population.
         - modified_population (Population): The modified population
-        - ftable (List[float]): List of scaling factors for mutation.
-        - cr_table (List[float]): List of crossover rates.
-        - er_table (List[float]): List of eigenvector crossover probabilities (Er),
+        - ftable (list[float]): List of scaling factors for mutation.
+        - cr_table (list[float]): List of crossover rates.
+        - er_table (list[float]): List of eigenvector crossover probabilities (Er),
           determining how likely each individual uses EIG-based crossover instead of
           the standard binomial crossover.
 
@@ -302,10 +301,10 @@ class SPS_LSHADE_EIG(BaseAlg):
         Initialize the parameters for the next epoch of the SPS-L-SHADE-EIG algorithm.
 
         Returns:
-        - f_table (List[float]): List of scaling factors for mutation.
-        - cr_table (List[float]): List of crossover rates.
-        - er_table (List[float]): List of eigenvector crossover probabilities (Er).
-        - the_bests_to_select (List[int]): List of the number of the best members to possibly select.
+        - f_table (list[float]): List of scaling factors for mutation.
+        - cr_table (list[float]): List of crossover rates.
+        - er_table (list[float]): List of eigenvector crossover probabilities (Er).
+        - the_bests_to_select (list[int]): List of the number of the best members to possibly select.
         """
         f_table, cr_table, er_table, the_bests_to_select = [], [], [], []
         for i in range(self._pop.size):
@@ -368,15 +367,15 @@ class SPS_LSHADE_EIG(BaseAlg):
         return new_member
 
     def _crossing_with_er(self, origin_population: Population, mutated_population: Population,
-                          cr_table: List[float], er_table: List[float]) -> Population:
+                          cr_table: list[float], er_table: list[float]) -> Population:
         """
         Perform crossover operation with eigenvector-based crossover probability (Er).
 
         Parameters:
         - origin_population (Population): The original population of members.
         - mutated_population (Population): The mutated population of members.
-        - cr_table (List[float]): List of crossover rates for each member.
-        - er_table (List[float]): List of eigenvector crossover probabilities (Er) for each member.
+        - cr_table (list[float]): List of crossover rates for each member.
+        - er_table (list[float]): List of eigenvector crossover probabilities (Er) for each member.
 
         Returns:
             Population: A new population created by combining genes from the original and mutated populations

@@ -4,6 +4,7 @@ from detpy.DETAlgs.methods.methods_de import selection, crossing
 from detpy.DETAlgs.methods.methods_mgde import mgde_mutation, mgde_adapt_threshold
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints
+from detpy.models.enums.optimization import OptimizationType
 
 
 class MGDE(BaseAlg):
@@ -56,6 +57,31 @@ class MGDE(BaseAlg):
         self.mu = params.mu
         self.generation = 1
 
+        self._successful_mutations_last_epoch = 0
+
+    def get_monitor_metrics(self) -> dict:
+        """Return MGDE metrics for monitoring."""
+        # Probability of rand_1 vs curr_to_best_1: mirrors mgde_mutation logic
+        # mgde_mutation receives (nfe, nfe_max) and does: random() > (nfe-1)/(nfe_max-1)
+        rand1_prob = max(0.0, 1.0 - (self.nfe - 1) / max(1, self.nfe_max - 1))
+        return {
+            "rand1_mutation_probability": float(rand1_prob),
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
         # New population after mutation
         v_pop = mgde_mutation(self._pop, self.nfe, self.nfe_max, self.mutation_factor_f,
@@ -72,6 +98,7 @@ class MGDE(BaseAlg):
 
         # Select new population
         new_pop = selection(self._pop, u_pop)
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         mgde_adapt_threshold(new_pop, self.threshold, self.mu, self._function.eval)
 

@@ -1,6 +1,5 @@
 import copy
 import numpy as np
-from typing import List, Tuple
 
 from detpy.DETAlgs.archive_reduction.archive_reduction import ArchiveReduction
 from detpy.DETAlgs.base import BaseAlg
@@ -121,7 +120,7 @@ class SHADE4(BaseAlg):
         """
         return np.random.choice(self._K, p=self._strategy_probabilities)
 
-    def _generate_parameters(self) -> Tuple[float, float, int]:
+    def _generate_parameters(self) -> tuple[float, float, int]:
         """
         Generates control parameters F, CR, and pbest size for SHADE.
 
@@ -328,8 +327,8 @@ class SHADE4(BaseAlg):
         self._update_strategy_probabilities()
 
     def _selection(self, origin: Population, trial: Population,
-                   f_table: List[float], cr_table: List[float],
-                   strategy_indices: List[int]) -> Population:
+                   f_table: list[float], cr_table: list[float],
+                   strategy_indices: list[int]) -> Population:
         """
         Selection step with strategy performance tracking.
         """

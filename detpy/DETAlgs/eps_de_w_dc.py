@@ -7,6 +7,7 @@ from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.basevectorschema import BaseVectorSchema
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints
 from detpy.models.enums.crossingtype import CrossingType
+from detpy.models.enums.optimization import OptimizationType
 
 
 class EPSDEwDC(BaseAlg):
@@ -81,6 +82,28 @@ class EPSDEwDC(BaseAlg):
                                                              self.t_prime, self.control_generations)
         self.epsilon_level = self.initial_epsilon_level
 
+        self._successful_mutations_last_epoch = 0
+
+    def get_monitor_metrics(self) -> dict:
+        """Return EPSDEwDC metrics for monitoring."""
+        return {
+            "epsilon_level": float(self.epsilon_level),
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
         # New population after mutation
         v_pop = mutation(self._pop, base_vector_schema=BaseVectorSchema.RAND,
@@ -102,6 +125,7 @@ class EPSDEwDC(BaseAlg):
 
         # Select new population
         new_pop = selection(self._pop, u_pop, self.epsilon_constrained, u_pop_epsilon_constrained, self.epsilon_level)
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         # Override data
         self._pop = new_pop

@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Optional, Callable, List
+from typing import Optional, Callable
 
 from detpy.DETAlgs.population_reduction.linear_population_size_reduction import LinearPopulationSizeReduction
 from detpy.DETAlgs.population_reduction.population_size_reduction_strategy import PopulationSizeReductionStrategy
@@ -104,15 +104,15 @@ class DEGLData(BaseData):
 
 @dataclass
 class JADEData(BaseData):
-    archive_size: int = 10
-    mutation_factor_mean: float = 0.1
+    archive_size: int = 100
+    mutation_factor_mean: float = 0.5
     mutation_factor_std: float = 0.1
-    crossover_rate_mean: float = 0.1
+    crossover_rate_mean: float = 0.5
     crossover_rate_std: float = 0.1
-    crossover_rate_low: float = 0.1
-    crossover_rate_high: float = 0.1
+    crossover_rate_low: float = 0.0
+    crossover_rate_high: float = 1.0
     c: float = 0.1  # describes the rate of parameter adaptation
-    p: float = 0.1  # describes the greediness of the mutation strategy
+    p: float = 0.05  # describes the greediness of the mutation strategy
 
 
 @dataclass
@@ -292,11 +292,11 @@ class ALSHADEData(BaseData):
 
 @dataclass
 class DETCRData(BaseData):
-    triangular_distribution_for_crossover_rate: List[float] = field(
+    triangular_distribution_for_crossover_rate: list[float] = field(
         default_factory=lambda: [0.2, 0.5, 1.0]
     )
 
-    triangular_distribution_for_mutation_factory: List[float] = field(
+    triangular_distribution_for_mutation_factory: list[float] = field(
         default_factory=lambda: [0.3, 0.4, 0.5]
     )
 

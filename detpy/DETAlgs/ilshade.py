@@ -1,5 +1,4 @@
 import copy
-from typing import List
 
 import numpy as np
 
@@ -148,16 +147,16 @@ class ILSHADE(BaseAlg):
 
     def mutate(self,
                population: Population,
-               the_best_to_select_table: List[int],
-               f_table: List[float]
+               the_best_to_select_table: list[int],
+               f_table: list[float]
                ) -> Population:
         """
         Perform mutation step for the population using current-to-pBest/1.
 
         Parameters:
         - population (Population): The population to mutate.
-        - the_best_to_select_table (List[int]): Number of top members to consider as p-best for each individual.
-        - f_table (List[float]): List of scaling factors for mutation.
+        - the_best_to_select_table (list[int]): Number of top members to consider as p-best for each individual.
+        - f_table (list[float]): List of scaling factors for mutation.
 
         Returns:
         - Population: A new population with mutated members.
@@ -191,6 +190,15 @@ class ILSHADE(BaseAlg):
 
         - replace parent when trial is not worse (f(u) <= f(x) for minimization)
         - store in archive / SF / SCR only on strict improvement (f(u) < f(x))
+
+        Parameters:
+        - origin_population (Population): The original population before selection.
+        - modified_population (Population): The trial population after mutation and crossover.
+        - ftable (list[float]): Scaling factors used during mutation.
+        - cr_table (list[float]): Crossover rates used during crossover.
+
+        Returns:
+        - Population: A new population containing the selected members for the next generation.
         """
         optimization = origin_population.optimization
         new_members = []
@@ -225,12 +233,17 @@ class ILSHADE(BaseAlg):
         self._successful_mutations_last_epoch = successful_count
         return Population.with_new_members(origin_population, new_members)
 
-    def update_memory(self, success_f: List[float], success_cr: List[float], difference_fitness_success: List[float]):
+    def update_memory(self, success_f: list[float], success_cr: list[float], difference_fitness_success: list[float]):
         """
         Update historical memory for F and Cr based on successful trial vectors.
 
         iL-SHADE uses the average of the weighted Lehmer mean and the previous memory value.
         A negative MCR entry is terminal: the next CR drawn from this slot is 0.
+
+        Parameters:
+        - success_f (list[float]): Scaling factors that led to better trial vectors.
+        - success_cr (list[float]): Crossover rates that led to better trial vectors.
+        - difference_fitness_success (list[float]): Absolute fitness improvements of successful trials.
         """
         if len(success_f) == 0 or len(success_cr) == 0:
             return
@@ -294,9 +307,9 @@ class ILSHADE(BaseAlg):
         new F and Cr values. Early-stage constraints are applied afterwards.
 
         Returns:
-        - f_table (List[float]): Scaling factors for mutation.
-        - cr_table (List[float]): Crossover rates.
-        - the_bests_to_select (List[int]): Number of p-best members to select for each individual.
+        - f_table (list[float]): Scaling factors for mutation.
+        - cr_table (list[float]): Crossover rates.
+        - the_bests_to_select (list[int]): Number of p-best members to select for each individual.
         """
         f_table = []
         cr_table = []
