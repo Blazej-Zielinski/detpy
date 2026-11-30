@@ -2,7 +2,6 @@ import copy
 import math
 
 import numpy as np
-from typing import List
 
 from detpy.DETAlgs.archive_reduction.archive_reduction import ArchiveReduction
 from detpy.DETAlgs.base import BaseAlg
@@ -127,14 +126,14 @@ class LShadeEpsin(BaseAlg):
 
         self._pop.resize(new_size)
 
-    def _mutate(self, population: Population, the_best_to_select_table: List[int], f_table: List[float]) -> Population:
+    def _mutate(self, population: Population, the_best_to_select_table: list[int], f_table: list[float]) -> Population:
         """
         Perform mutation step for the population in LSHADE-EpSin.
 
         Parameters:
         - population (Population): The population to mutate.
-        - the_best_to_select_table (List[int]): List of the number of the best members to select.
-        - f_table (List[float]): List of scaling factors for mutation.
+        - the_best_to_select_table (list[int]): List of the number of the best members to select.
+        - f_table (list[float]): List of scaling factors for mutation.
 
         Returns: A new Population with mutated members.
         """
@@ -168,8 +167,8 @@ class LShadeEpsin(BaseAlg):
         Parameters:
         - origin (Population): The original population.
         - modified (Population): The modified population
-        - ftable (List[float]): List of scaling factors for mutation.
-        - cr_table (List[float]): List of crossover rates.
+        - ftable (list[float]): List of scaling factors for mutation.
+        - cr_table (list[float]): List of crossover rates.
         - freg_values (dict): Dictionary of frequency values for members.
 
         Returns: A new population with the selected members.
@@ -211,11 +210,11 @@ class LShadeEpsin(BaseAlg):
         Update the memory for the crossover rates, freg and scaling factors based on the success of the trial vectors.
 
         Parameters:
-        - success_f (List[float]): List of scaling factors that led to better trial vectors.
-        - success_cr (List[float]): List of crossover rates that led to better trial vectors.
-        - success_freg (List[float]): List of freg values that led to better trial vectors.
-        - df (List[float]): List of differences in objective function values (first part of evaluations) (|f(u_k, G) - f(x_k, G)|).
-        - df_freg (List[float]): List of differences in objective function values for freg (second part of evaluations) (|f(u_k, G) - f(x_k, G)|).
+        - success_f (list[float]): List of scaling factors that led to better trial vectors.
+        - success_cr (list[float]): List of crossover rates that led to better trial vectors.
+        - success_freg (list[float]): List of freg values that led to better trial vectors.
+        - df (list[float]): List of differences in objective function values (first part of evaluations) (|f(u_k, G) - f(x_k, G)|).
+        - df_freg (list[float]): List of differences in objective function values for freg (second part of evaluations) (|f(u_k, G) - f(x_k, G)|).
         """
 
         is_generation_lower_than_half_population = self.nfe < (self.nfe_max / 2)
@@ -275,9 +274,9 @@ class LShadeEpsin(BaseAlg):
          the best members from the population for one factor.
 
          Returns:
-         - f_table (List[float]): List of scaling factors for mutation.
-         - cr_table (List[float]): List of crossover rates.
-         - bests_to_select (List[int]): List of the number of the best members to possibly select.
+         - f_table (list[float]): List of scaling factors for mutation.
+         - cr_table (list[float]): List of crossover rates.
+         - bests_to_select (list[int]): List of the number of the best members to possibly select.
          - freg_values (dict): Dictionary of frequency values for members.
          """
         f_table = []

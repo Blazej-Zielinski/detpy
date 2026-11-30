@@ -127,6 +127,7 @@ class EPSDEAG(BaseAlg):
     def get_monitor_metrics(self) -> dict:
         """Return EPSDEAG metrics that change during a run."""
         return {
+            "epsilon_level": float(self.epsilon_level),
             "successful_mutations": self._successful_mutations_last_epoch,
             "successful_mutations_rate": (
                 self._successful_mutations_last_epoch / self.population_size

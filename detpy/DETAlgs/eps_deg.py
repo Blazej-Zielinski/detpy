@@ -9,6 +9,7 @@ from detpy.models.enums.basevectorschema import BaseVectorSchema
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints, BoundaryFixing
 from detpy.models.enums.crossingtype import CrossingType
 import numpy as np
+from detpy.models.enums.optimization import OptimizationType
 
 
 class EPSDEG(BaseAlg):
@@ -95,6 +96,28 @@ class EPSDEG(BaseAlg):
         self.epsilon_scaling_factor = calculate_epsilon_scaling_factory \
             if calculate_epsilon_scaling_factory >= self.min_epsilon_scaling_factory else self.min_epsilon_scaling_factory
 
+        self._successful_mutations_last_epoch = 0
+
+    def get_monitor_metrics(self) -> dict:
+        """Return EPSDEG metrics for monitoring."""
+        return {
+            "epsilon_level": float(self.epsilon_level),
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
         # New population after mutation
         v_pop = mutation(self._pop, base_vector_schema=BaseVectorSchema.RAND,
@@ -130,6 +153,8 @@ class EPSDEG(BaseAlg):
                                                      self.control_generations, self.epsilon_scaling_factor)
         self.epsilon_constrained = calculate_epsilon_constrained(new_pop, self.g_funcs, self.h_funcs,
                                                                  self.penalty_power, self.tolerance_h)
+
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         # Override data
         self._pop = new_pop

@@ -1,5 +1,4 @@
 import copy
-from typing import List
 
 import numpy as np
 
@@ -131,9 +130,9 @@ class JSO(BaseAlg):
 
     def mutate(self,
                population: Population,
-               the_best_to_select_table: List[int],
-               f_table: List[float],
-               fw_table: List[float]
+               the_best_to_select_table: list[int],
+               f_table: list[float],
+               fw_table: list[float]
                ) -> Population:
         """
         Perform mutation using current-to-pBest-w/1.
@@ -204,7 +203,7 @@ class JSO(BaseAlg):
         self._successful_mutations_last_epoch = successful_count
         return Population.with_new_members(origin_population, new_members)
 
-    def update_memory(self, success_f: List[float], success_cr: List[float], difference_fitness_success: List[float]):
+    def update_memory(self, success_f: list[float], success_cr: list[float], difference_fitness_success: list[float]):
         """
         Update historical memory for F and Cr using the average of weighted Lehmer mean and previous value.
         """

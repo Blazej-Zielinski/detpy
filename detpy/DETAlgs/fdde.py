@@ -9,6 +9,7 @@ from detpy.DETAlgs.methods.methods_fdde import (
 from detpy.DETAlgs.methods.methods_de import crossing, selection
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints
+from detpy.models.enums.optimization import OptimizationType
 from detpy.models.enums.ranking_type import RankingType
 
 
@@ -47,6 +48,31 @@ class FDDE(BaseAlg):
         self.crossing_type = params.crossing_type
         self.ranking_type = params.ranking_type
 
+        self._successful_mutations_last_epoch = 0
+
+    def get_monitor_metrics(self) -> dict:
+        """Return FDDE metrics for monitoring."""
+        w = 0.2 + 0.6 * min(self.nfe / self.nfe_max, 1.0) if self.nfe_max > 0 else 0.2
+        return {
+            "dynamic_weight_w": float(w),
+            "fitness_weight": float(w),
+            "diversity_weight": float(1.0 - w),
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
         if self.ranking_type == RankingType.FITNESS_ONLY:
             final_rankings = calculate_fitness_ranking(self._pop)
@@ -67,5 +93,6 @@ class FDDE(BaseAlg):
         u_pop.update_fitness_values(self._function.eval, self.parallel_processing)
 
         new_pop = selection(self._pop, u_pop)
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         self._pop = new_pop

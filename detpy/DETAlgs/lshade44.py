@@ -1,5 +1,4 @@
 import copy
-from typing import Tuple, Dict
 
 import numpy as np
 
@@ -170,7 +169,7 @@ class LSHADE44(BaseAlg):
         self._last_f_table = np.array([])
         self._last_cr_table = np.array([])
 
-    def _precompute_pm_to_cr_table(self) -> Dict[float, float]:
+    def _precompute_pm_to_cr_table(self) -> dict[float, float]:
         """
         Pre-compute table mapping pm -> CR for exponential crossover.
 
@@ -261,7 +260,7 @@ class LSHADE44(BaseAlg):
         """
         return np.random.choice(self._K, p=self._strategy_probabilities)
 
-    def _generate_parameters(self, strategy_idx: int) -> Tuple[float, float, int, float]:
+    def _generate_parameters(self, strategy_idx: int) -> tuple[float, float, int, float]:
         """
         Generates control parameters F and CR for a specific strategy.
 

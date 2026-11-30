@@ -1,5 +1,4 @@
 import copy
-from typing import List
 
 import numpy as np
 from detpy.DETAlgs.base import BaseAlg
@@ -96,7 +95,7 @@ class LSHADERSP(BaseAlg):
         self._mutation_success = 0
         self._current_p = 0.0
 
-    def _adapt_parameters(self, fitness_improvement: List[float]):
+    def _adapt_parameters(self, fitness_improvement: list[float]):
         """
         Update the memory for F and Cr based on the fitness improvement of the crossover and mutation steps.
 
@@ -135,17 +134,17 @@ class LSHADERSP(BaseAlg):
         self._success_cr = []
         self._success_f = []
 
-    def _get_best_members(self, best_members: List[Member], archive: List[Member]) -> List[Member]:
+    def _get_best_members(self, best_members: list[Member], archive: list[Member]) -> list[Member]:
         """
         Combine and sort the best members from the current population and the archive,
         then return the top members.
 
         Parameters:
-        - best_members (List[Member]): The best members from the current population.
-        - archive (List[Member]): The archive of old population members.
+        - best_members (list[Member]): The best members from the current population.
+        - archive (list[Member]): The archive of old population members.
 
         Returns:
-        - List[Member]: The top combined members from best_members and archive.
+        - list[Member]: The top combined members from best_members and archive.
         """
         size_best_members_to_select = len(best_members)
 
@@ -165,8 +164,8 @@ class LSHADERSP(BaseAlg):
                 nfe: int,
                 nfe_max: int,
                 pop_size: int,
-                f_table: List[float],
-                fw_table: List[float]
+                f_table: list[float],
+                fw_table: list[float]
 
                 ) -> Population:
         """
@@ -177,8 +176,8 @@ class LSHADERSP(BaseAlg):
         - nfe (int): The current number of function evaluations.
         - nfe_max (int): The maximum number of function evaluations.
         - pop_size (int): The size of the population.
-        - f_table (List[float]): A list of scaling factors F for the current epoch.
-        - fw_table (List[float]): A list of dynamic scaling factors Fw for the current epoch.
+        - f_table (list[float]): A list of scaling factors F for the current epoch.
+        - fw_table (list[float]): A list of dynamic scaling factors Fw for the current epoch.
 
         Returns: A new Population with mutated members.
         """
@@ -212,16 +211,16 @@ class LSHADERSP(BaseAlg):
 
         return Population.with_new_members(population, new_members)
 
-    def _selection(self, origin_population: Population, modified_population: Population, cr_table: List[float],
-                   f_table: List[float]):
+    def _selection(self, origin_population: Population, modified_population: Population, cr_table: list[float],
+                   f_table: list[float]):
         """
         Perform selection operation for the population.
 
         Parameters:
         - origin_population (Population): The original population.
         - modified_population (Population): The modified population
-        - cr_table (List[float]): A list of crossover rates Cr for the current epoch.
-        - f_table (List[float]): A list of scaling factors F for the current epoch.
+        - cr_table (list[float]): A list of crossover rates Cr for the current epoch.
+        - f_table (list[float]): A list of scaling factors F for the current epoch.
 
         Returns: A new population with the selected members.
         """

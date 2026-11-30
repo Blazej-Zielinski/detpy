@@ -4,6 +4,7 @@ from detpy.DETAlgs.methods.methods_opposition_based import opp_based_generation_
 from detpy.DETAlgs.methods.methods_de import mutation, selection, crossing
 from detpy.DETAlgs.validator.params_validator import ParameterValidator
 from detpy.models.enums.boundary_constrain import fix_boundary_constraints
+from detpy.models.enums.optimization import OptimizationType
 
 
 class OppBasedDE(BaseAlg):
@@ -29,6 +30,9 @@ class OppBasedDE(BaseAlg):
         self.base_vector_schema = params.base_vector_schema
         self.nfc = 0  # number of function calls
         self.jumping_rate = params.jumping_rate
+
+        self._successful_mutations_last_epoch = 0
+        self._generation_jumped_last_epoch = False
 
         ParameterValidator.float_between(
             params.mutation_factor,
@@ -64,6 +68,26 @@ class OppBasedDE(BaseAlg):
             "Y"
         )
 
+    def get_monitor_metrics(self) -> dict:
+        """Return OppBasedDE metrics for monitoring."""
+        return {
+            "generation_jumped": self._generation_jumped_last_epoch,
+            "successful_mutations": self._successful_mutations_last_epoch,
+            "successful_mutations_rate": (
+                self._successful_mutations_last_epoch / self.population_size
+                if self.population_size > 0
+                else 0.0
+            ),
+        }
+
+    def _count_successes(self, new_population) -> int:
+        count = 0
+        minimize = self._pop.optimization == OptimizationType.MINIMIZATION
+        for old_member, new_member in zip(self._pop.members, new_population.members):
+            if (new_member < old_member) if minimize else (new_member > old_member):
+                count += 1
+        return count
+
     def next_epoch(self):
         # New population after mutation
         v_pop = mutation(self._pop, base_vector_schema=self.base_vector_schema,
@@ -81,9 +105,11 @@ class OppBasedDE(BaseAlg):
 
         # Select new population
         new_pop = selection(self._pop, u_pop)
+        self._successful_mutations_last_epoch = self._count_successes(new_pop)
 
         # Generation jumping
-        if opp_based_generation_jumping(new_pop, self.jumping_rate, self._function.eval):
+        self._generation_jumped_last_epoch = opp_based_generation_jumping(new_pop, self.jumping_rate, self._function.eval)
+        if self._generation_jumped_last_epoch:
             self.nfc += self.population_size
 
         # Override data

@@ -1,7 +1,6 @@
 import copy
 
 import numpy as np
-from typing import List
 
 from detpy.DETAlgs.archive_reduction.archive_reduction import ArchiveReduction
 from detpy.DETAlgs.base import BaseAlg
@@ -203,7 +202,7 @@ class LSHADECnEpSin(BaseAlg):
         pbest_counts = [best_count] * population_size
         return f_table, cr_table, freq_table, config_table, pbest_counts
 
-    def _mutate(self, population: Population, the_best_to_select_table: List[int], f_table: List[float]) -> Population:
+    def _mutate(self, population: Population, the_best_to_select_table: list[int], f_table: list[float]) -> Population:
         """Current-to-pbest/1 mutation with the external archive, Eq. 2."""
         new_members = []
         pa = np.concatenate((population.members, self._archive))
@@ -223,7 +222,7 @@ class LSHADECnEpSin(BaseAlg):
             new_members.append(mutant)
         return Population.with_new_members(population, new_members)
 
-    def _crossover(self, population: Population, mutant: Population, cr_table: List[float]) -> Population:
+    def _crossover(self, population: Population, mutant: Population, cr_table: list[float]) -> Population:
         """
         Crossover in the original coordinates, or in the eigen coordinates with probability pc.
 

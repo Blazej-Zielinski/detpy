@@ -1,6 +1,5 @@
 import copy
 import numpy as np
-from typing import List
 
 from detpy.DETAlgs.archive_reduction.archive_reduction import ArchiveReduction
 from detpy.DETAlgs.base import BaseAlg
@@ -166,14 +165,14 @@ class ALSHADE(BaseAlg):
             for w, ind in zip(weights, top_m)
         ], axis=0)
 
-    def _mutate(self, population: Population, the_best_to_select_table: List[int], f_table: List[float]) -> Population:
+    def _mutate(self, population: Population, the_best_to_select_table: list[int], f_table: list[float]) -> Population:
         """
         The mutation method of the ALSHADE algorithm.
 
         Parameters:
         - population (Population): The current population.
-        - the_best_to_select_table (List[int]): A list where each element specifies the number of best members to select for the mutation process for the corresponding individual in the population.
-        - f_table (List[float]): A list of scaling factors (F) for each individual in the population.
+        - the_best_to_select_table (list[int]): A list where each element specifies the number of best members to select for the mutation process for the corresponding individual in the population.
+        - f_table (list[float]): A list of scaling factors (F) for each individual in the population.
 
         """
         new_members = []
@@ -231,15 +230,15 @@ class ALSHADE(BaseAlg):
 
         return Population.with_new_members(population, new_members)
 
-    def _selection(self, origin: Population, modified: Population, ftable: List[float], cr_table: List[float]):
+    def _selection(self, origin: Population, modified: Population, ftable: list[float], cr_table: list[float]):
         """
         The selection method of the ALSHADE algorithm.
 
         Parameters:
         - population (Population): The current population.
         - modified (Population): The population after mutation and crossover.
-        - f_table (List[float]): A list of scaling factors (F) for each individual in the population.
-        - cr_table (List[float]): A list of crossover rates (CR) for each individual in the population.
+        - f_table (list[float]): A list of scaling factors (F) for each individual in the population.
+        - cr_table (list[float]): A list of crossover rates (CR) for each individual in the population.
 
         """
         new_members = []
@@ -296,14 +295,14 @@ class ALSHADE(BaseAlg):
 
         return Population.with_new_members(origin, new_members)
 
-    def _update_memory(self, success_f: List[float], success_cr: List[float], df: List[float]):
+    def _update_memory(self, success_f: list[float], success_cr: list[float], df: list[float]):
         """
         The method to update the memory of scaling factors (F) and crossover rates (CR) in the ALSHADE algorithm.
 
         Parameters:
-        - success_f (List[float]): A list of successful scaling factors F that resulted in better fitness function values from the current epoch.
-        - success_cr (List[float]): A list of successful scaling factors CR that resulted in better fitness function values from the current epoch.
-        - df (List[float]): A list of differences between old and new value fitness function
+        - success_f (list[float]): A list of successful scaling factors F that resulted in better fitness function values from the current epoch.
+        - success_cr (list[float]): A list of successful scaling factors CR that resulted in better fitness function values from the current epoch.
+        - df (list[float]): A list of differences between old and new value fitness function
         """
         if len(success_f) > 0 and len(success_cr) > 0:
             total = np.sum(df)
