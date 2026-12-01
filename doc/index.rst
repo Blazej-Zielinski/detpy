@@ -3,7 +3,7 @@ DetPy documentation
 
 Welcome to DetPy documentation! 
 
-The DetPy library contains an implemented differential evolution algorithm with 29 of its modifications. We encourage you to use this library to solve advanced optimization problems.
+The DetPy library contains an implemented differential evolution algorithm with 40 of its modifications. We encourage you to use this library to solve advanced optimization problems.
 
 The current source code is available at: https://github.com/Blazej-Zielinski/detpy
 
@@ -27,6 +27,15 @@ https://doi.org/10.1016/j.softx.2024.102014
   doi     = {10.1016/j.softx.2024.102014}
 }
 
+Groń, K., Golonka, D., & Książek, W. (2026).
+*DetPy 2.0: Extending the DetPy library with advanced differential evolution algorithms, monitoring, and parallelism.*
+
+@article{Gron2026DetPy2,
+  title   = {DetPy 2.0: Extending the DetPy library with advanced differential evolution algorithms, monitoring, and parallelism},
+  author  = {Groń, Konrad and Golonka, Dawid and Książek, Wojciech},
+  year    = {2026}
+}
+
 ===================================
 
 .. toctree::
@@ -34,7 +43,6 @@ https://doi.org/10.1016/j.softx.2024.102014
    :caption: General
 
    installation
-   getting_started
 
 .. toctree::
    :maxdepth: 1
@@ -48,7 +56,6 @@ https://doi.org/10.1016/j.softx.2024.102014
    ide
    sade
    jade
-   ode
    degl
    aade
    delb
@@ -58,19 +65,30 @@ https://doi.org/10.1016/j.softx.2024.102014
    fiade
    oppbasedde
    shade
+   shade4
    lshade_rsp
    lshade
+   lshade44
    sps_lshade_eig
    al_shade
+   dlshade
+   ilshade
    detcr
    eps_de
    eps_deag
    lshade_epsin
+   lshade_cnepsin
    eps_deg
    eps_ade
    eps_rde
    shade_1_1
    eps_de_w_dc
+   fdde
+   jso
+   jsoa
+   jsoae
+   jsoe
+   mjso
 
 .. toctree::
    :maxdepth: 1
@@ -84,6 +102,8 @@ https://doi.org/10.1016/j.softx.2024.102014
    optimization_detpy_2_0
    lshade_example
    extra_stopping_criterion
-
+   constrained_optimization
+   monitoring_example
+   parallel_benchmark
 
 

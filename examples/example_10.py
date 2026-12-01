@@ -1,9 +1,19 @@
+"""
+Example 10 — Monitoring with TensorBoard and CSV.
+
+Demonstrates how to use TensorBoardMonitor and CSVMonitor
+to track algorithm progress during optimization.
+
+Run TensorBoard afterwards:
+    tensorboard --logdir=runs
+"""
+
 import time
 
 from opfunu.cec_based import F12014
 
-from detpy.DETAlgs.lshade import LSHADE
-from detpy.DETAlgs.data.alg_data import LShadeData
+from detpy.DETAlgs.lshadersp import LSHADERSP
+from detpy.DETAlgs.data.alg_data import LSHADERSPData
 from detpy.models.fitness_function import FitnessFunctionOpfunu
 from detpy.models.enums import optimization, boundary_constrain
 from detpy.monitoring import TensorBoardMonitor
@@ -15,41 +25,59 @@ fitness_fun_opf = FitnessFunctionOpfunu(
 )
 
 if __name__ == "__main__":
-    # Define parameters
     num_of_nfe = 100_000
     population_size = 100
     dimension = 10
 
-    # Define LSHADE parameters using LShadeData
-    params_lshade = LShadeData(
+    params = LSHADERSPData(
         max_nfe=num_of_nfe,
         population_size=population_size,
         dimension=dimension,
         lb=[-100] * dimension,
         ub=[100] * dimension,
         show_plots=False,
-        # We want the plots to be rendered (Best fitness per NFE, Average fitness per NFE, Standard deviation per NFE)
         optimization_type=optimization.OptimizationType.MINIMIZATION,
         boundary_constraints_fun=boundary_constrain.BoundaryFixing.RANDOM,
         function=fitness_fun_opf,
         log_population=True,
-        parallel_processing=['thread', 1],
-        archive_ratio=1.1
-
+        parallel_processing=['thread', 1]
     )
 
-    # Initialize and run LSHADE
+    # --- CSV Monitor ---
+    print("=== Run with CSVMonitor ===")
+    csv_monitor = CSVMonitor(
+        log_dir="lshade_results_csv",
+        experiment_name="run_csv",
+        every_nfe=100,
+        flush_every=1
+    )
+
     start_time = time.time()
-    # Set up monitoring
-    monitor_csv = CSVMonitor("lshade_results_csv", "run_1", every_nfe=100, flush_every=1)
-    tensorboard_monitor = TensorBoardMonitor("lshade_results", "run_1", 10,
-                                             every_nfe=1000)
+    lshadersp_csv = LSHADERSP(params, db_conn=None, db_auto_write=False, monitor=csv_monitor)
+    results_csv = lshadersp_csv.run()
+    elapsed_csv = time.time() - start_time
 
-    lshade = LSHADE(params_lshade, db_conn=None, db_auto_write=False, verbose=True, monitor=tensorboard_monitor)
-    results = lshade.run()
-    elapsed_time = time.time() - start_time
+    best_fitness_csv = min(epoch.best_individual.fitness_value for epoch in results_csv.epoch_metrics)
+    print(f"Best Fitness (CSV):    {best_fitness_csv}")
+    print(f"Elapsed Time:          {elapsed_csv:.2f} seconds")
 
-    # Extract and display results
-    best_fitness = min(epoch.best_individual.fitness_value for epoch in results.epoch_metrics)
-    print(f"Best Fitness Value: {best_fitness}")
-    print(f"Elapsed Time: {elapsed_time:.2f} seconds")
+    # --- TensorBoard Monitor ---
+    print("\n=== Run with TensorBoardMonitor ===")
+    tb_monitor = TensorBoardMonitor(
+        log_dir="runs",
+        experiment_name="run_tb",
+        flush_every=10,
+        every_nfe=1000
+    )
+
+    start_time = time.time()
+    lshadersp_tb = LSHADERSP(params, db_conn=None, db_auto_write=False, monitor=tb_monitor)
+    results_tb = lshadersp_tb.run()
+    elapsed_tb = time.time() - start_time
+
+    best_fitness_tb = min(epoch.best_individual.fitness_value for epoch in results_tb.epoch_metrics)
+    print(f"Best Fitness (TB):     {best_fitness_tb}")
+    print(f"Elapsed Time:          {elapsed_tb:.2f} seconds")
+
+    print("\nTo view TensorBoard results run:")
+    print("  tensorboard --logdir=runs")

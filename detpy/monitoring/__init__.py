@@ -7,8 +7,13 @@ from detpy.monitoring.tensorboard_monitor import (
     TensorBoardMonitor
 )
 
+from detpy.monitoring.csv_monitor import (
+    CSVMonitor
+)
+
 __all__ = [
     "Monitor",
     "EpochData",
-    "TensorBoardMonitor"
+    "TensorBoardMonitor",
+    "CSVMonitor"
 ]
