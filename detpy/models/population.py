@@ -106,17 +106,43 @@ class Population:
         Parameters:
         - fitness_fun: The fitness evaluation function (typically FitnessFunctionWrapper.eval).
         - parallel_processing: Configuration for parallel execution.
-            - None: Sequential execution.
+            - None: Sequential evaluation.
+            - ['batch']: Vectorized eval_batch — requires the fitness function
+              to implement eval_batch(). Raises NotImplementedError if it doesn't.
             - ['thread', N]: Use N threads via ThreadPoolExecutor.
             - ['process', N]: Use N processes via ProcessPoolExecutor.
         """
         if parallel_processing is None:
             for idx in range(len(self.members)):
                 self.calculate_member(idx, fitness_fun)
+        elif parallel_processing[0] == "batch":
+            self._update_fitness_values_batch(fitness_fun)
         elif parallel_processing[0] == "process":
             self._update_fitness_values_process(fitness_fun, parallel_processing[1])
         else:
             self._update_fitness_values_thread(fitness_fun, parallel_processing[1])
+
+    def _update_fitness_values_batch(self, fitness_fun):
+        """Evaluate fitness using vectorized eval_batch on the full population matrix.
+
+        The fitness_fun must be a bound method of FitnessFunctionWrapper whose
+        inner function implements eval_batch().
+        """
+        from detpy.models.fitness_function import FitnessFunctionWrapper
+
+        X = np.array([m.get_chromosomes() for m in self.members])
+
+        # Extract wrapper from bound method: fitness_fun is wrapper.eval
+        wrapper = fitness_fun.__self__
+        if not isinstance(wrapper, FitnessFunctionWrapper):
+            raise TypeError(
+                "parallel_processing=['batch'] requires fitness_fun to be "
+                "a FitnessFunctionWrapper.eval bound method."
+            )
+        results = wrapper.eval_batch(X)
+
+        for i, val in enumerate(results):
+            self.members[i].fitness_value = float(val)
 
     def _update_fitness_values_thread(self, fitness_fun, num_workers):
         """
