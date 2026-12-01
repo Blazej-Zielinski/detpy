@@ -2,8 +2,10 @@ import time
 
 from opfunu.cec_based import F12014
 
+from detpy.DETAlgs.al_shade import ALSHADE
 from detpy.DETAlgs.lshade import LSHADE
-from detpy.DETAlgs.data.alg_data import LShadeData
+from detpy.DETAlgs.data.alg_data import LShadeData, ALSHADEData, LSHADERSPData
+from detpy.DETAlgs.lshadersp import LSHADERSP
 from detpy.models.fitness_function import FitnessFunctionOpfunu
 from detpy.models.enums import optimization, boundary_constrain
 from detpy.monitoring import TensorBoardMonitor
@@ -21,7 +23,7 @@ if __name__ == "__main__":
     dimension = 10
 
     # Define LSHADE parameters using LShadeData
-    params_lshade = LShadeData(
+    params_lshadersp = LSHADERSPData(
         max_nfe=num_of_nfe,
         population_size=population_size,
         dimension=dimension,
@@ -33,19 +35,17 @@ if __name__ == "__main__":
         boundary_constraints_fun=boundary_constrain.BoundaryFixing.RANDOM,
         function=fitness_fun_opf,
         log_population=True,
-        parallel_processing=['thread', 1],
-        archive_ratio=1.1
-
+        parallel_processing=['thread', 1]
     )
 
     # Initialize and run LSHADE
     start_time = time.time()
     # Set up monitoring
     monitor_csv = CSVMonitor("lshade_results_csv", "run_1", every_nfe=100, flush_every=1)
-    tensorboard_monitor = TensorBoardMonitor("lshade_results", "run_1", 10,
+    tensorboard_monitor = TensorBoardMonitor("lshadersp_results", "run_5", 10,
                                              every_nfe=1000)
 
-    lshade = LSHADE(params_lshade, db_conn=None, db_auto_write=False, verbose=True, monitor=tensorboard_monitor)
+    lshade = LSHADERSP(params_lshadersp, db_conn=None, db_auto_write=False, verbose=True, monitor=tensorboard_monitor)
     results = lshade.run()
     elapsed_time = time.time() - start_time
 
