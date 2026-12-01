@@ -1,6 +1,7 @@
 from random import random
 import numpy as np
 
+from detpy.models.enums.optimization import OptimizationType
 from detpy.models.member import Member
 from detpy.models.population import Population
 
@@ -44,7 +45,12 @@ def opp_based_keep_best_individuals(population: Population, func, is_initial_pop
     opposite_population.update_fitness_values(func)
 
     pops = np.concatenate((population.members, opposite_population.members))
-    sorted_pops_indices = np.argsort([member.fitness_value for member in pops])
+    fitness = np.asarray([member.fitness_value for member in pops], dtype=float)
+    # Keep true elites for both objectives: lowest for MIN, highest for MAX.
+    if population.optimization == OptimizationType.MAXIMIZATION:
+        sorted_pops_indices = np.argsort(-fitness)
+    else:
+        sorted_pops_indices = np.argsort(fitness)
     sorted_pops = pops[sorted_pops_indices]
     population.members = sorted_pops[:population.size]
 

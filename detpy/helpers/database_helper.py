@@ -1,5 +1,4 @@
 import json
-import typing
 
 from detpy.helpers.metric_helper import Metric
 from detpy.models.member import Member
@@ -13,7 +12,7 @@ def get_table_name(func_name, alg_name, nr_of_args, pop_size, timestamp, run_id)
     return table_name
 
 
-def format_individuals(individuals: typing.list[Metric]):
+def format_individuals(individuals: list[Metric]):
     formatted_individuals = []
     for data in individuals:
         epoch = int(data.epoch) if data.epoch is not None else 0
