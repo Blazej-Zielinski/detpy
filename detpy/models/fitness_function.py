@@ -2,6 +2,8 @@ import threading
 from typing import Callable
 from abc import ABC, abstractmethod
 
+import numpy as np
+
 
 class FitnessFunctionBase(ABC):
     def __init__(self):
@@ -11,6 +13,23 @@ class FitnessFunctionBase(ABC):
     @abstractmethod
     def eval(self, params):
         pass
+
+    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+        """
+        Evaluate a full population matrix at once.
+
+        Parameters:
+        - X: array of shape (n_individuals, n_dimensions)
+
+        Returns:
+        - 1-D array of fitness values with length n_individuals
+
+        Default implementation loops row-by-row. Override for true vectorization.
+        """
+        X = np.asarray(X, dtype=float)
+        if X.ndim != 2:
+            raise ValueError(f"eval_batch expects 2-D array, got shape {X.shape}")
+        return np.asarray([self.eval(row) for row in X], dtype=float)
 
 
 class FitnessFunction(FitnessFunctionBase):
@@ -31,6 +50,14 @@ class FitnessFunctionOpfunu(FitnessFunctionBase):
 
     def eval(self, params):
         return self.function.evaluate(params)
+
+    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+        """Batch evaluate CEC/Opfunu individuals (matrix in, vector out)."""
+        X = np.asarray(X, dtype=float)
+        if X.ndim != 2:
+            raise ValueError(f"eval_batch expects 2-D array, got shape {X.shape}")
+        # Opfunu evaluate() is per-vector; keep a single batch entrypoint for Population.
+        return np.asarray([self.function.evaluate(row) for row in X], dtype=float)
 
 
 class BenchmarkFitnessFunction(FitnessFunctionBase):
@@ -75,6 +102,12 @@ class FitnessFunctionWrapper(FitnessFunctionBase):
             self._evaluation_count += 1
         return self._func.eval(*args, **kwargs)
 
+    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+        """Batch evaluate and count all individuals in one call."""
+        values = self._func.eval_batch(X)
+        self.add_evaluations(len(values))
+        return values
+
     def get_inner_eval(self):
         """
         Get the inner (unwrapped) eval function for use in process-based parallelism.
@@ -83,6 +116,10 @@ class FitnessFunctionWrapper(FitnessFunctionBase):
         :return: The eval method of the inner fitness function.
         """
         return self._inner_eval
+
+    def get_inner_function(self) -> FitnessFunctionBase:
+        """Return the wrapped fitness function object (for batch evaluation)."""
+        return self._func
 
     def add_evaluations(self, count: int) -> None:
         """
