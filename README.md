@@ -184,9 +184,6 @@ Set `parallel_processing` on any algorithm `*Data` object:
 Batch mode does not spawn workers. DetPy builds a NumPy matrix of all chromosomes
 `(population_size, dimension)` and calls `FitnessFunctionBase.eval_batch(X)` once.
 
-Use batch mode when the objective is vectorized (NumPy / JAX / Torch / CUDA) or when the
-fitness API already accepts a 2-D array of candidates.
-
 **Requirements:**
 
 - Pass a DetPy fitness object (`BenchmarkFitnessFunction`, `FitnessFunction`,
@@ -235,7 +232,7 @@ evaluates row-by-row by default; override `eval_batch` on a subclass to vectoriz
 changing the algorithm.
 
 A side-by-side comparison of sequential / thread / process / batch is in
-`examples/example_12_parallel_modes.py`.
+`examples/example_12.py`.
 
 # Using FunctionLoader
 

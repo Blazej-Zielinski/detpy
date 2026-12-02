@@ -51,14 +51,6 @@ class FitnessFunctionOpfunu(FitnessFunctionBase):
     def eval(self, params):
         return self.function.evaluate(params)
 
-    def eval_batch(self, X: np.ndarray) -> np.ndarray:
-        """Batch evaluate CEC/Opfunu individuals (matrix in, vector out)."""
-        X = np.asarray(X, dtype=float)
-        if X.ndim != 2:
-            raise ValueError(f"eval_batch expects 2-D array, got shape {X.shape}")
-        # Opfunu evaluate() is per-vector; keep a single batch entrypoint for Population.
-        return np.asarray([self.function.evaluate(row) for row in X], dtype=float)
-
 
 class BenchmarkFitnessFunction(FitnessFunctionBase):
     def __init__(self, function):

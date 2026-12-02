@@ -5,7 +5,7 @@ Runs L-SHADE on CEC2017 F1 and prints wall time for each mode.
 Requires: pip install opfunu
 
     set PYTHONPATH=.
-    py examples/example_12_parallel_modes.py
+    py examples/example_12.py
 """
 from __future__ import annotations
 

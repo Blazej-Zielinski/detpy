@@ -34,12 +34,6 @@ Batch mode does **not** start threads or processes. DetPy builds a NumPy matrix 
 ``(population_size, dimension)`` from the current chromosomes and calls
 ``FitnessFunctionBase.eval_batch(X)`` once. Returned values are written back to members in order.
 
-Use batch mode when:
-
-* the objective is vectorized (NumPy, JAX, Torch, CUDA, …),
-* the fitness API already accepts a 2-D array of candidates,
-* you want lower Python call overhead than a per-member loop.
-
 Requirements
 ------------
 
@@ -102,4 +96,4 @@ Comparison example
 ==================
 
 A ready-to-run comparison of sequential / thread / process / batch on CEC2017 F1 is in
-``examples/example_12_parallel_modes.py``.
+``examples/example_12.py``.
