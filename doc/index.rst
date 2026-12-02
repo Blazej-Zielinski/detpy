@@ -99,6 +99,7 @@ Groń, K., Golonka, D., & Książek, W. (2026).
    benchmark_functions
    optimization_opfunu
    custom_fitness_function
+   parallel_batch
    optimization_detpy_2_0
    lshade_example
    extra_stopping_criterion

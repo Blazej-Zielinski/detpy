@@ -109,14 +109,54 @@ class Population:
             - None: Sequential execution.
             - ['thread', N]: Use N threads via ThreadPoolExecutor.
             - ['process', N]: Use N processes via ProcessPoolExecutor.
+            - ['batch']: Evaluate the whole population matrix via eval_batch (no workers).
         """
         if parallel_processing is None:
             for idx in range(len(self.members)):
                 self.calculate_member(idx, fitness_fun)
         elif parallel_processing[0] == "process":
             self._update_fitness_values_process(fitness_fun, parallel_processing[1])
-        else:
+        elif parallel_processing[0] == "thread":
             self._update_fitness_values_thread(fitness_fun, parallel_processing[1])
+        elif parallel_processing[0] == "batch":
+            self._update_fitness_values_batch(fitness_fun)
+        else:
+            raise ValueError(
+                f"Unknown parallel_processing mode: {parallel_processing[0]!r}. "
+                "Use None, ['thread', N], ['process', N], or ['batch']."
+            )
+
+    def _update_fitness_values_batch(self, fitness_fun):
+        """
+        Evaluate the full population as one matrix through FitnessFunction.eval_batch.
+
+        Batch mode requires a FitnessFunctionBase (or wrapper) that exposes eval_batch.
+        It does not fall back to per-individual eval() loops in Population.
+        """
+        from detpy.models.fitness_function import FitnessFunctionBase, FitnessFunctionWrapper
+
+        X = np.asarray([member.get_chromosomes() for member in self.members], dtype=float)
+
+        if hasattr(fitness_fun, "__self__") and isinstance(fitness_fun.__self__, FitnessFunctionWrapper):
+            values = fitness_fun.__self__.eval_batch(X)
+        elif hasattr(fitness_fun, "__self__") and isinstance(fitness_fun.__self__, FitnessFunctionBase):
+            values = fitness_fun.__self__.eval_batch(X)
+        elif isinstance(fitness_fun, FitnessFunctionBase):
+            values = fitness_fun.eval_batch(X)
+        else:
+            raise TypeError(
+                "parallel_processing=['batch'] requires FitnessFunctionBase.eval_batch. "
+                "Pass a DetPy fitness object (FitnessFunction / FitnessFunctionOpfunu / "
+                "BenchmarkFitnessFunction), not a bare callable."
+            )
+
+        if len(values) != len(self.members):
+            raise ValueError(
+                f"eval_batch returned {len(values)} values for population size {len(self.members)}"
+            )
+
+        for i, value in enumerate(values):
+            self.members[i].fitness_value = float(value)
 
     def _update_fitness_values_thread(self, fitness_fun, num_workers):
         """

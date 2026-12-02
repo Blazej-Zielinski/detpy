@@ -160,12 +160,79 @@ params = SADEData(
     boundary_constraints_fun=BoundaryFixing.RANDOM,
     function=fitness_fun,
     log_population=True,
-    parallel_processing=['thread', 4]
+    parallel_processing=['thread', 4],
 )
 
 sade = SADE(params, db_conn="results.db", db_auto_write=False)
 results = sade.run()
 ```
+
+# Parallel and Batch Fitness Evaluation
+
+DetPy can evaluate population fitness sequentially, with a thread/process pool, or in batch mode.
+Set `parallel_processing` on any algorithm `*Data` object:
+
+| Mode | Config | Behavior |
+|------|--------|----------|
+| Sequential | `None` (default) | One individual at a time via `eval()` |
+| Thread pool | `['thread', N]` | `N` threads; each evaluates a slice of the population |
+| Process pool | `['process', N]` | `N` processes (CPU-bound / GIL-heavy fitness) |
+| Batch | `['batch']` | Whole population as one matrix via `eval_batch` (no workers) |
+
+### Batch Mode
+
+Batch mode does not spawn workers. DetPy builds a NumPy matrix of all chromosomes
+`(population_size, dimension)` and calls `FitnessFunctionBase.eval_batch(X)` once.
+
+**Requirements:**
+
+- Pass a DetPy fitness object (`BenchmarkFitnessFunction`, `FitnessFunction`,
+  `FitnessFunctionOpfunu`, or any `FitnessFunctionBase` subclass) — not a bare callable
+  (bare callables raise `TypeError`).
+- Default `eval_batch` loops row-by-row over `eval()`. Override it for true vectorization;
+  without an override, batch mode is mainly an API entrypoint, not a speedup.
+
+```python
+import numpy as np
+from detpy.DETAlgs.data.alg_data import LShadeData
+from detpy.DETAlgs.lshade import LSHADE
+from detpy.models.enums.boundary_constrain import BoundaryFixing
+from detpy.models.enums.optimization import OptimizationType
+from detpy.models.fitness_function import FitnessFunctionBase
+
+class SphereBatch(FitnessFunctionBase):
+    def eval(self, params):
+        x = np.asarray(params, dtype=float)
+        return float(np.sum(x * x))
+
+    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+        # X: (n_individuals, n_dimensions) → fitness vector of length n_individuals
+        X = np.asarray(X, dtype=float)
+        return np.sum(X * X, axis=1)
+
+ndim = 10
+params = LShadeData(
+    max_nfe=5000,
+    population_size=50,
+    dimension=ndim,
+    lb=[-100.0] * ndim,
+    ub=[100.0] * ndim,
+    optimization_type=OptimizationType.MINIMIZATION,
+    boundary_constraints_fun=BoundaryFixing.RANDOM,
+    function=SphereBatch(),
+    parallel_processing=['batch'],
+)
+
+lshade = LSHADE(params)
+results = lshade.run()
+```
+
+Built-in fitness classes (including Opfunu / CEC) already expose `eval_batch`. Opfunu still
+evaluates row-by-row by default; override `eval_batch` on a subclass to vectorize without
+changing the algorithm.
+
+A side-by-side comparison of sequential / thread / process / batch is in
+`examples/example_12.py`.
 
 # Using FunctionLoader
 
