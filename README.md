@@ -95,6 +95,11 @@ For gradient-based constraint handling (EpsDEAG with automatic/symbolic derivati
 pip install "detpy[gradient]"
 ```
 
+For Opfunu benchmark functions (CEC2014, CEC2017, etc.):
+```bash
+pip install "detpy[benchmark]"
+```
+
 For TensorBoard monitoring:
 ```bash
 pip install "detpy[tensorboard]"
