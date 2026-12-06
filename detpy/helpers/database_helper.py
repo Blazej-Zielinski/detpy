@@ -1,14 +1,26 @@
 import json
+import re
 
 from detpy.helpers.metric_helper import Metric
 from detpy.models.member import Member
 
 
-def get_table_name(func_name, alg_name, nr_of_args, pop_size, timestamp, run_id):
-    table_name = f"{func_name}_{alg_name}_" \
-                 f"args{nr_of_args}_pop{pop_size}_" \
-                 f"{timestamp}_{run_id}_results"
+def _sql_safe_identifier(value: str) -> str:
+    """Make a string safe for use as an unquoted SQLite table-name fragment."""
+    cleaned = re.sub(r"[^0-9A-Za-z_]+", "_", str(value)).strip("_")
+    if not cleaned:
+        cleaned = "func"
+    if cleaned[0].isdigit():
+        cleaned = f"f_{cleaned}"
+    return cleaned
 
+
+def get_table_name(func_name, alg_name, nr_of_args, pop_size, timestamp, run_id):
+    table_name = (
+        f"{_sql_safe_identifier(func_name)}_{_sql_safe_identifier(alg_name)}_"
+        f"args{nr_of_args}_pop{pop_size}_"
+        f"{timestamp}_{run_id}_results"
+    )
     return table_name
 
 

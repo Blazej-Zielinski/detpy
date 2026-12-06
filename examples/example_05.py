@@ -27,7 +27,7 @@ def MyFitnessFunc(solution):
 if __name__ == "__main__":
     a = [0, 5]
     b = [5, 10]
-    fitness_function = MyFitnessFunctionWrapper("Function name")
+    fitness_function = MyFitnessFunctionWrapper("Function_name")
 
     params = EIDEData(
         max_nfe=1000,
