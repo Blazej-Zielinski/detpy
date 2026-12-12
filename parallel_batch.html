@@ -1,0 +1,270 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel and Batch Fitness Evaluation &mdash; DetPy 3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=110ea713"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Optimization of CEC function with Detpy 2.0" href="optimization_detpy_2_0.html" />
+    <link rel="prev" title="Optimization of custom fitness function" href="custom_fitness_function.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DetPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#introduction">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#user-guide">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#examples">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="de.html">DE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comde.html">COMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="derl.html">DERL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nmde.html">NMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="emde.html">EMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ide.html">IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sade.html">SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jade.html">JADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="degl.html">DEGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aade.html">AADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delb.html">DELB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eide.html">EIDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mgde.html">MGDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="improvedde.html">ImprovedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fiade.html">FIADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oppbasedde.html">OppBasedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade.html">SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_rsp.html">LSHADE_RSP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade.html">LSHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sps_lshade_eig.html">SPS_LSHADE_EIG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="al_shade.html">AL-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detcr.html">DETCR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de.html">EPSDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deag.html">EPSDEAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_epsin.html">LSHADE_EPSIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deg.html">EPSDEG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_ade.html">EPSADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_rde.html">EPSRDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade_1_1.html">SHADE 1.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de_w_dc.html">EPSDEwDC</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">DetPy</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ackley.html">Optimization of the Ackley function based SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ackleyall.html">Optimization of the Ackley function with all DE variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark_functions.html">Optimization of common benchmark functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_opfunu.html">Optimization of functions from Opfunu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_fitness_function.html">Optimization of custom fitness function</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Parallel and Batch Fitness Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#modes">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#batch-mode-batch">Batch mode (<code class="docutils literal notranslate"><span class="pre">['batch']</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-vectorized-custom-fitness">Example — vectorized custom fitness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#built-in-fitness-classes">Built-in fitness classes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#comparison-example">Comparison example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_detpy_2_0.html">Optimization of CEC function with Detpy 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_example.html">LShade example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_stopping_criterion.html">Using an extra stopping criterion</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DetPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Parallel and Batch Fitness Evaluation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/parallel_batch.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parallel-and-batch-fitness-evaluation">
+<h1>Parallel and Batch Fitness Evaluation<a class="headerlink" href="#parallel-and-batch-fitness-evaluation" title="Link to this heading"></a></h1>
+<p>DetPy can evaluate population fitness sequentially, with a thread/process pool, or in batch mode.
+Set <code class="docutils literal notranslate"><span class="pre">parallel_processing</span></code> on any algorithm <code class="docutils literal notranslate"><span class="pre">*Data</span></code> object:</p>
+<section id="modes">
+<h2>Modes<a class="headerlink" href="#modes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 28.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Config</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sequential</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> (default)</p></td>
+<td><p>One individual at a time via <code class="docutils literal notranslate"><span class="pre">eval()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Thread pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">['thread',</span> <span class="pre">N]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">N</span></code> threads; each evaluates a slice of the population</p></td>
+</tr>
+<tr class="row-even"><td><p>Process pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">['process',</span> <span class="pre">N]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">N</span></code> processes (CPU-bound / GIL-heavy fitness)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Batch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">['batch']</span></code></p></td>
+<td><p>Whole population as one matrix via <code class="docutils literal notranslate"><span class="pre">eval_batch</span></code> (no workers)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="batch-mode-batch">
+<h2>Batch mode (<code class="docutils literal notranslate"><span class="pre">['batch']</span></code>)<a class="headerlink" href="#batch-mode-batch" title="Link to this heading"></a></h2>
+<p>Batch mode does <strong>not</strong> start threads or processes. DetPy builds a NumPy matrix of shape
+<code class="docutils literal notranslate"><span class="pre">(population_size,</span> <span class="pre">dimension)</span></code> from the current chromosomes and calls
+<code class="docutils literal notranslate"><span class="pre">FitnessFunctionBase.eval_batch(X)</span></code> once. Returned values are written back to members in order.</p>
+<section id="requirements">
+<h3>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Pass a DetPy fitness object: <code class="docutils literal notranslate"><span class="pre">BenchmarkFitnessFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">FitnessFunction</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FitnessFunctionOpfunu</span></code>, or any subclass of <code class="docutils literal notranslate"><span class="pre">FitnessFunctionBase</span></code>.</p></li>
+<li><p>A bare Python callable is <strong>rejected</strong> with <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> in batch mode.</p></li>
+<li><p>The default <code class="docutils literal notranslate"><span class="pre">eval_batch</span></code> implementation loops row-by-row over <code class="docutils literal notranslate"><span class="pre">eval()</span></code>. Override it for
+true vectorization. Without an override, batch mode is mainly an API entrypoint, not a speedup.</p></li>
+</ul>
+</section>
+<section id="example-vectorized-custom-fitness">
+<h3>Example — vectorized custom fitness<a class="headerlink" href="#example-vectorized-custom-fitness" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.data.alg_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">LShadeData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.lshade</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSHADE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums.boundary_constrain</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryFixing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimizationType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.fitness_function</span><span class="w"> </span><span class="kn">import</span> <span class="n">FitnessFunctionBase</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SphereBatch</span><span class="p">(</span><span class="n">FitnessFunctionBase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="c1"># X: (n_individuals, n_dimensions) → length-n_individuals fitness vector</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">X</span> <span class="o">*</span> <span class="n">X</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">ndim</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">params</span> <span class="o">=</span> <span class="n">LShadeData</span><span class="p">(</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
+    <span class="n">population_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">dimension</span><span class="o">=</span><span class="n">ndim</span><span class="p">,</span>
+    <span class="n">lb</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">100.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">ndim</span><span class="p">,</span>
+    <span class="n">ub</span><span class="o">=</span><span class="p">[</span><span class="mf">100.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">ndim</span><span class="p">,</span>
+    <span class="n">optimization_type</span><span class="o">=</span><span class="n">OptimizationType</span><span class="o">.</span><span class="n">MINIMIZATION</span><span class="p">,</span>
+    <span class="n">boundary_constraints_fun</span><span class="o">=</span><span class="n">BoundaryFixing</span><span class="o">.</span><span class="n">RANDOM</span><span class="p">,</span>
+    <span class="n">function</span><span class="o">=</span><span class="n">SphereBatch</span><span class="p">(),</span>
+    <span class="n">parallel_processing</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;batch&#39;</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">LSHADE</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="built-in-fitness-classes">
+<h3>Built-in fitness classes<a class="headerlink" href="#built-in-fitness-classes" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">BenchmarkFitnessFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">FitnessFunction</span></code>, and <code class="docutils literal notranslate"><span class="pre">FitnessFunctionOpfunu</span></code> all inherit
+<code class="docutils literal notranslate"><span class="pre">eval_batch</span></code>. Opfunu/CEC functions are evaluated row-by-row by default, but Population still
+uses the batch entrypoint — so overriding <code class="docutils literal notranslate"><span class="pre">eval_batch</span></code> on a subclass is enough to vectorize
+without changing the algorithm.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FitnessFunctionWrapper</span></code> (used internally for NFE counting) forwards <code class="docutils literal notranslate"><span class="pre">eval_batch</span></code> and
+increments the evaluation counter by the number of rows.</p>
+</section>
+</section>
+<section id="comparison-example">
+<h2>Comparison example<a class="headerlink" href="#comparison-example" title="Link to this heading"></a></h2>
+<p>A ready-to-run comparison of sequential / thread / process / batch on CEC2017 F1 is in
+<code class="docutils literal notranslate"><span class="pre">examples/example_12.py</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="custom_fitness_function.html" class="btn btn-neutral float-left" title="Optimization of custom fitness function" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="optimization_detpy_2_0.html" class="btn btn-neutral float-right" title="Optimization of CEC function with Detpy 2.0" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, DetPy Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
