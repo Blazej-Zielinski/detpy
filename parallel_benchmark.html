@@ -1,0 +1,329 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel Evaluation Benchmark &mdash; DetPy 3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=110ea713"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Monitoring with TensorBoard and CSV" href="monitoring_example.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DetPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#introduction">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#user-guide">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#examples">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="de.html">DE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comde.html">COMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="derl.html">DERL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nmde.html">NMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="emde.html">EMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ide.html">IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sade.html">SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jade.html">JADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="degl.html">DEGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aade.html">AADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delb.html">DELB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eide.html">EIDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mgde.html">MGDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="improvedde.html">ImprovedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fiade.html">FIADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oppbasedde.html">OppBasedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade.html">SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade4.html">SHADE4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_rsp.html">LSHADE_RSP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade.html">LSHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade44.html">LSHADE44</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sps_lshade_eig.html">SPS_LSHADE_EIG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="al_shade.html">AL-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dlshade.html">D-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ilshade.html">iL-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detcr.html">DETCR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de.html">EPSDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deag.html">EPSDEAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_epsin.html">LSHADE_EPSIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_cnepsin.html">LSHADE_CNEPSIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deg.html">EPSDEG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_ade.html">EPSADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_rde.html">EPSRDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade_1_1.html">SHADE 1.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de_w_dc.html">EPSDEwDC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fdde.html">FDDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jso.html">jSO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoa.html">jSOa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoae.html">jSOaE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoe.html">jSOe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mjso.html">MjSO</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">DetPy</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ackley.html">Optimization of the Ackley function based SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ackleyall.html">Optimization of the Ackley function with all DE variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark_functions.html">Optimization of common benchmark functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_opfunu.html">Optimization of functions from Opfunu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_fitness_function.html">Optimization of custom fitness function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parallel_batch.html">Parallel and Batch Fitness Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_detpy_2_0.html">Optimization of CEC function with Detpy 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_example.html">LShade example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_stopping_criterion.html">Using an extra stopping criterion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_optimization.html">Constrained Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="monitoring_example.html">Monitoring with TensorBoard and CSV</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Parallel Evaluation Benchmark</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DetPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Parallel Evaluation Benchmark</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/parallel_benchmark.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parallel-evaluation-benchmark">
+<h1>Parallel Evaluation Benchmark<a class="headerlink" href="#parallel-evaluation-benchmark" title="Link to this heading"></a></h1>
+<p>Comparison of sequential, thread-based and process-based evaluation of the objective function
+for L-SHADE on a CEC2014 function, for an increasing number of workers. Requires <code class="docutils literal notranslate"><span class="pre">opfunu</span></code>
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;detpy[benchmark]&quot;</span></code>).</p>
+<p>Process-based evaluation pays off mainly for computationally expensive objective functions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">opfunu.cec_based</span><span class="w"> </span><span class="kn">import</span> <span class="n">F12014</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.lshade</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSHADE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.data.alg_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">LShadeData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.fitness_function</span><span class="w"> </span><span class="kn">import</span> <span class="n">FitnessFunctionOpfunu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimization</span><span class="p">,</span> <span class="n">boundary_constrain</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_available_cpus</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the number of logical CPUs available to the current process.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">os</span><span class="p">,</span> <span class="s2">&quot;sched_getaffinity&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sched_getaffinity</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">benchmark_lshade</span><span class="p">():</span>
+    <span class="c1"># Define optimization parameters</span>
+    <span class="n">num_of_nfe</span> <span class="o">=</span> <span class="mi">100_000</span>
+    <span class="n">population_size</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">dimension</span> <span class="o">=</span> <span class="mi">10</span>
+
+    <span class="c1"># Detect the maximum number of available logical CPUs</span>
+    <span class="n">max_cpus</span> <span class="o">=</span> <span class="n">get_available_cpus</span><span class="p">()</span>
+
+    <span class="c1"># Generate worker counts: 2, 4, 6, ... up to the platform maximum</span>
+    <span class="n">worker_counts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_cpus</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+    <span class="c1"># Include the maximum CPU count if it is not already in the list</span>
+    <span class="k">if</span> <span class="n">max_cpus</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">max_cpus</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">worker_counts</span><span class="p">:</span>
+        <span class="n">worker_counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">max_cpus</span><span class="p">)</span>
+
+    <span class="c1"># Define execution modes: sequential, process-based, and thread-based</span>
+    <span class="n">configurations</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;none&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+
+    <span class="k">for</span> <span class="n">workers</span> <span class="ow">in</span> <span class="n">worker_counts</span><span class="p">:</span>
+        <span class="n">configurations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;process&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;process&quot;</span><span class="p">,</span> <span class="n">workers</span><span class="p">]))</span>
+        <span class="n">configurations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">&quot;thread&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;thread&quot;</span><span class="p">,</span> <span class="n">workers</span><span class="p">]))</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Available logical CPUs: </span><span class="si">{</span><span class="n">max_cpus</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of configurations: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">configurations</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">results_table</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">mode</span><span class="p">,</span> <span class="n">parallel_config</span> <span class="ow">in</span> <span class="n">configurations</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Testing mode: </span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;configuration: </span><span class="si">{</span><span class="n">parallel_config</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Initialize the fitness function for the current run</span>
+        <span class="n">fitness_fun</span> <span class="o">=</span> <span class="n">FitnessFunctionOpfunu</span><span class="p">(</span>
+            <span class="n">func_type</span><span class="o">=</span><span class="n">F12014</span><span class="p">,</span>
+            <span class="n">ndim</span><span class="o">=</span><span class="n">dimension</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Configure the LSHADE algorithm</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">LShadeData</span><span class="p">(</span>
+            <span class="n">max_nfe</span><span class="o">=</span><span class="n">num_of_nfe</span><span class="p">,</span>
+            <span class="n">population_size</span><span class="o">=</span><span class="n">population_size</span><span class="p">,</span>
+            <span class="n">dimension</span><span class="o">=</span><span class="n">dimension</span><span class="p">,</span>
+            <span class="n">lb</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+            <span class="n">ub</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+            <span class="n">show_plots</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">optimization_type</span><span class="o">=</span><span class="n">optimization</span><span class="o">.</span><span class="n">OptimizationType</span><span class="o">.</span><span class="n">MINIMIZATION</span><span class="p">,</span>
+            <span class="n">boundary_constraints_fun</span><span class="o">=</span><span class="n">boundary_constrain</span><span class="o">.</span><span class="n">BoundaryFixing</span><span class="o">.</span><span class="n">RANDOM</span><span class="p">,</span>
+            <span class="n">function</span><span class="o">=</span><span class="n">fitness_fun</span><span class="p">,</span>
+            <span class="n">log_population</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">parallel_processing</span><span class="o">=</span><span class="n">parallel_config</span><span class="p">,</span>
+            <span class="n">archive_ratio</span><span class="o">=</span><span class="mf">1.1</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Disable monitoring to minimize measurement overhead</span>
+        <span class="n">lshade</span> <span class="o">=</span> <span class="n">LSHADE</span><span class="p">(</span>
+            <span class="n">params</span><span class="p">,</span>
+            <span class="n">db_conn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">db_auto_write</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">monitor</span><span class="o">=</span><span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Measure the total execution time</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">lshade</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+        <span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+
+        <span class="c1"># Extract the best fitness value obtained during optimization</span>
+        <span class="n">best_fitness</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+            <span class="n">epoch</span><span class="o">.</span><span class="n">best_individual</span><span class="o">.</span><span class="n">fitness_value</span>
+            <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">epoch_metrics</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Represent sequential execution as a single worker</span>
+        <span class="n">workers</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="mi">1</span> <span class="k">if</span> <span class="n">parallel_config</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">parallel_config</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Store the benchmark results</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="n">mode</span><span class="p">,</span>
+            <span class="s2">&quot;workers&quot;</span><span class="p">:</span> <span class="n">workers</span><span class="p">,</span>
+            <span class="s2">&quot;elapsed_seconds&quot;</span><span class="p">:</span> <span class="n">elapsed</span><span class="p">,</span>
+            <span class="s2">&quot;best_fitness&quot;</span><span class="p">:</span> <span class="n">best_fitness</span>
+        <span class="p">}</span>
+        <span class="n">results_table</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Execution time: </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s | &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;Best fitness: </span><span class="si">{</span><span class="n">best_fitness</span><span class="si">:</span><span class="s2">.8g</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Export benchmark results to a CSV file</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span>
+        <span class="s2">&quot;lshade_parallel_benchmark.csv&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;w&quot;</span><span class="p">,</span>
+        <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span>
+            <span class="n">file</span><span class="p">,</span>
+            <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span>
+                <span class="s2">&quot;mode&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;workers&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;elapsed_seconds&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;best_fitness&quot;</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">results_table</span><span class="p">)</span>
+
+    <span class="c1"># Sort configurations by execution time</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Benchmark ranking by execution time ===&quot;</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span>
+        <span class="n">results_table</span><span class="p">,</span>
+        <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">&quot;elapsed_seconds&quot;</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;mode&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> | &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;workers=</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;workers&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> | &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;time=</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;elapsed_seconds&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s | &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;fitness=</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;best_fitness&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.8g</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Results saved to lshade_parallel_benchmark.csv&quot;</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">benchmark_lshade</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="monitoring_example.html" class="btn btn-neutral float-left" title="Monitoring with TensorBoard and CSV" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, DetPy Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

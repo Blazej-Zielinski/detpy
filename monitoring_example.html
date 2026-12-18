@@ -1,0 +1,447 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring with TensorBoard and CSV &mdash; DetPy 3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=110ea713"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Parallel Evaluation Benchmark" href="parallel_benchmark.html" />
+    <link rel="prev" title="Constrained Optimization" href="constrained_optimization.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DetPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">General</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#introduction">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#user-guide">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html#examples">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="de.html">DE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comde.html">COMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="derl.html">DERL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nmde.html">NMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="emde.html">EMDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ide.html">IDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sade.html">SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jade.html">JADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="degl.html">DEGL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="aade.html">AADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="delb.html">DELB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eide.html">EIDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mgde.html">MGDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="improvedde.html">ImprovedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fiade.html">FIADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oppbasedde.html">OppBasedDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade.html">SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade4.html">SHADE4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_rsp.html">LSHADE_RSP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade.html">LSHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade44.html">LSHADE44</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sps_lshade_eig.html">SPS_LSHADE_EIG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="al_shade.html">AL-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dlshade.html">D-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ilshade.html">iL-SHADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="detcr.html">DETCR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de.html">EPSDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deag.html">EPSDEAG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_epsin.html">LSHADE_EPSIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_cnepsin.html">LSHADE_CNEPSIN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_deg.html">EPSDEG</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_ade.html">EPSADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_rde.html">EPSRDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shade_1_1.html">SHADE 1.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eps_de_w_dc.html">EPSDEwDC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fdde.html">FDDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jso.html">jSO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoa.html">jSOa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoae.html">jSOaE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jsoe.html">jSOe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mjso.html">MjSO</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">DetPy</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ackley.html">Optimization of the Ackley function based SADE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ackleyall.html">Optimization of the Ackley function with all DE variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmark_functions.html">Optimization of common benchmark functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_opfunu.html">Optimization of functions from Opfunu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_fitness_function.html">Optimization of custom fitness function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parallel_batch.html">Parallel and Batch Fitness Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimization_detpy_2_0.html">Optimization of CEC function with Detpy 2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lshade_example.html">LShade example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_stopping_criterion.html">Using an extra stopping criterion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_optimization.html">Constrained Optimization</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Monitoring with TensorBoard and CSV</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#example-lshade-rsp-with-csv-and-tensorboard-monitors">Example - LSHADE-RSP with CSV and TensorBoard monitors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-jso-with-process-based-evaluation-tensorboard-sqlite-and-csv-export">Example - jSO with process-based evaluation, TensorBoard, SQLite and CSV export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parallel_benchmark.html">Parallel Evaluation Benchmark</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DetPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Monitoring with TensorBoard and CSV</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/monitoring_example.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="monitoring-with-tensorboard-and-csv">
+<h1>Monitoring with TensorBoard and CSV<a class="headerlink" href="#monitoring-with-tensorboard-and-csv" title="Link to this heading"></a></h1>
+<p>DetPy 3.0 can monitor optimization runs with <code class="docutils literal notranslate"><span class="pre">CSVMonitor</span></code> and <code class="docutils literal notranslate"><span class="pre">TensorBoardMonitor</span></code>
+(module <code class="docutils literal notranslate"><span class="pre">detpy.monitoring</span></code>). Every algorithm reports standard metrics (best, mean and standard
+deviation of the fitness, population diversity, epoch time, evaluations per second) and its own
+algorithm-specific metrics returned by <code class="docutils literal notranslate"><span class="pre">get_monitor_metrics()</span></code>.</p>
+<p>TensorBoard support is optional:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;detpy[tensorboard]&quot;</span>
+</pre></div>
+</div>
+<p>After a run, start the dashboard with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tensorboard<span class="w"> </span>--logdir<span class="o">=</span>runs
+</pre></div>
+</div>
+<section id="example-lshade-rsp-with-csv-and-tensorboard-monitors">
+<h2>Example - LSHADE-RSP with CSV and TensorBoard monitors<a class="headerlink" href="#example-lshade-rsp-with-csv-and-tensorboard-monitors" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Example 10 — Monitoring with TensorBoard and CSV.</span>
+
+<span class="sd">Demonstrates how to use TensorBoardMonitor and CSVMonitor</span>
+<span class="sd">to track algorithm progress during optimization.</span>
+
+<span class="sd">Run TensorBoard afterwards:</span>
+<span class="sd">    tensorboard --logdir=runs</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">opfunu.cec_based</span><span class="w"> </span><span class="kn">import</span> <span class="n">F12014</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.lshadersp</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSHADERSP</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.data.alg_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSHADERSPData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.fitness_function</span><span class="w"> </span><span class="kn">import</span> <span class="n">FitnessFunctionOpfunu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">optimization</span><span class="p">,</span> <span class="n">boundary_constrain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.monitoring</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorBoardMonitor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.monitoring.csv_monitor</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSVMonitor</span>
+
+<span class="n">fitness_fun_opf</span> <span class="o">=</span> <span class="n">FitnessFunctionOpfunu</span><span class="p">(</span>
+    <span class="n">func_type</span><span class="o">=</span><span class="n">F12014</span><span class="p">,</span>
+    <span class="n">ndim</span><span class="o">=</span><span class="mi">10</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">num_of_nfe</span> <span class="o">=</span> <span class="mi">100_000</span>
+    <span class="n">population_size</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">dimension</span> <span class="o">=</span> <span class="mi">10</span>
+
+    <span class="n">params</span> <span class="o">=</span> <span class="n">LSHADERSPData</span><span class="p">(</span>
+        <span class="n">max_nfe</span><span class="o">=</span><span class="n">num_of_nfe</span><span class="p">,</span>
+        <span class="n">population_size</span><span class="o">=</span><span class="n">population_size</span><span class="p">,</span>
+        <span class="n">dimension</span><span class="o">=</span><span class="n">dimension</span><span class="p">,</span>
+        <span class="n">lb</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+        <span class="n">ub</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+        <span class="n">show_plots</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">optimization_type</span><span class="o">=</span><span class="n">optimization</span><span class="o">.</span><span class="n">OptimizationType</span><span class="o">.</span><span class="n">MINIMIZATION</span><span class="p">,</span>
+        <span class="n">boundary_constraints_fun</span><span class="o">=</span><span class="n">boundary_constrain</span><span class="o">.</span><span class="n">BoundaryFixing</span><span class="o">.</span><span class="n">RANDOM</span><span class="p">,</span>
+        <span class="n">function</span><span class="o">=</span><span class="n">fitness_fun_opf</span><span class="p">,</span>
+        <span class="n">log_population</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">parallel_processing</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;thread&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="c1"># --- CSV Monitor ---</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Run with CSVMonitor ===&quot;</span><span class="p">)</span>
+    <span class="n">csv_monitor</span> <span class="o">=</span> <span class="n">CSVMonitor</span><span class="p">(</span>
+        <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;lshade_results_csv&quot;</span><span class="p">,</span>
+        <span class="n">experiment_name</span><span class="o">=</span><span class="s2">&quot;run_csv&quot;</span><span class="p">,</span>
+        <span class="n">every_nfe</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">flush_every</span><span class="o">=</span><span class="mi">1</span>
+    <span class="p">)</span>
+
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">lshadersp_csv</span> <span class="o">=</span> <span class="n">LSHADERSP</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">db_conn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">db_auto_write</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">monitor</span><span class="o">=</span><span class="n">csv_monitor</span><span class="p">)</span>
+    <span class="n">results_csv</span> <span class="o">=</span> <span class="n">lshadersp_csv</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">elapsed_csv</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+
+    <span class="n">best_fitness_csv</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">epoch</span><span class="o">.</span><span class="n">best_individual</span><span class="o">.</span><span class="n">fitness_value</span> <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="n">results_csv</span><span class="o">.</span><span class="n">epoch_metrics</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Best Fitness (CSV):    </span><span class="si">{</span><span class="n">best_fitness_csv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Elapsed Time:          </span><span class="si">{</span><span class="n">elapsed_csv</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+
+    <span class="c1"># --- TensorBoard Monitor ---</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Run with TensorBoardMonitor ===&quot;</span><span class="p">)</span>
+    <span class="n">tb_monitor</span> <span class="o">=</span> <span class="n">TensorBoardMonitor</span><span class="p">(</span>
+        <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;runs&quot;</span><span class="p">,</span>
+        <span class="n">experiment_name</span><span class="o">=</span><span class="s2">&quot;run_tb&quot;</span><span class="p">,</span>
+        <span class="n">flush_every</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">every_nfe</span><span class="o">=</span><span class="mi">1000</span>
+    <span class="p">)</span>
+
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">lshadersp_tb</span> <span class="o">=</span> <span class="n">LSHADERSP</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">db_conn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">db_auto_write</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">monitor</span><span class="o">=</span><span class="n">tb_monitor</span><span class="p">)</span>
+    <span class="n">results_tb</span> <span class="o">=</span> <span class="n">lshadersp_tb</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">elapsed_tb</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+
+    <span class="n">best_fitness_tb</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">epoch</span><span class="o">.</span><span class="n">best_individual</span><span class="o">.</span><span class="n">fitness_value</span> <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="n">results_tb</span><span class="o">.</span><span class="n">epoch_metrics</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Best Fitness (TB):     </span><span class="si">{</span><span class="n">best_fitness_tb</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Elapsed Time:          </span><span class="si">{</span><span class="n">elapsed_tb</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">To view TensorBoard results run:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  tensorboard --logdir=runs&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="example-jso-with-process-based-evaluation-tensorboard-sqlite-and-csv-export">
+<h2>Example - jSO with process-based evaluation, TensorBoard, SQLite and CSV export<a class="headerlink" href="#example-jso-with-process-based-evaluation-tensorboard-sqlite-and-csv-export" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Example 13 - DetPy 3.0 feature showcase: jSO on the Rastrigin function (D = 10).</span>
+
+<span class="sd">Demonstrates the features introduced in DetPy 3.0:</span>
+<span class="sd">  * a newly added algorithm (jSO),</span>
+<span class="sd">  * process-based parallel fitness evaluation (parallel_processing=[&#39;process&#39;, N]),</span>
+<span class="sd">  * live monitoring with TensorBoard (TensorBoardMonitor) and CSV (CSVMonitor),</span>
+<span class="sd">  * storing intermediate results in SQLite with a user-defined writing interval,</span>
+<span class="sd">  * exporting results to CSV (save_metrics_to_csv / save_final_result_to_csv),</span>
+<span class="sd">  * exporting the TensorBoard metrics as one multi-panel vector figure (PDF).</span>
+
+<span class="sd">Requirements:</span>
+<span class="sd">    pip install &quot;detpy[tensorboard]&quot;</span>
+
+<span class="sd">Run:</span>
+<span class="sd">    python example_13.py</span>
+
+<span class="sd">Then start TensorBoard:</span>
+<span class="sd">    tensorboard --logdir=runs</span>
+
+<span class="sd">Note: on Windows (and macOS) process-based parallelism uses the &quot;spawn&quot; start method,</span>
+<span class="sd">so the fitness function must be defined at module level and the optimization code</span>
+<span class="sd">must be placed under `if __name__ == &quot;__main__&quot;:`.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.data.alg_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSOData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.DETAlgs.jso</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums.boundary_constrain</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryFixing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.enums.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimizationType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.models.fitness_function</span><span class="w"> </span><span class="kn">import</span> <span class="n">FitnessFunctionBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">detpy.monitoring</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSVMonitor</span><span class="p">,</span> <span class="n">TensorBoardMonitor</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rastrigin</span><span class="p">(</span><span class="n">FitnessFunctionBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rastrigin function, global minimum f(0, ..., 0) = 0.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;rastrigin&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">10.0</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">x</span><span class="p">)))</span>
+
+
+<span class="c1"># Panels of the summary figure: (TensorBoard tags, title, log scale)</span>
+<span class="n">FIGURE_PANELS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">([</span><span class="s2">&quot;fitness/best&quot;</span><span class="p">],</span> <span class="s2">&quot;Best fitness&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">([</span><span class="s2">&quot;fitness/mean&quot;</span><span class="p">],</span> <span class="s2">&quot;Mean fitness&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">([</span><span class="s2">&quot;population/diversity&quot;</span><span class="p">],</span> <span class="s2">&quot;Population diversity&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="p">([</span><span class="s2">&quot;algorithm_metrics/population_size&quot;</span><span class="p">],</span> <span class="s2">&quot;Population size&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="p">([</span><span class="s2">&quot;algorithm_metrics/memory_f_mean&quot;</span><span class="p">,</span> <span class="s2">&quot;algorithm_metrics/memory_cr_mean&quot;</span><span class="p">],</span> <span class="s2">&quot;Memory means of F and CR&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+    <span class="p">([</span><span class="s2">&quot;algorithm_metrics/p_value&quot;</span><span class="p">],</span> <span class="s2">&quot;p (current-to-pbest)&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">export_tensorboard_figure</span><span class="p">(</span><span class="n">log_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the TensorBoard event file of a run and save the metrics as one vector figure.&quot;&quot;&quot;</span>
+    <span class="c1"># Imported here so that worker processes (spawn) do not load plotting/TensorBoard modules.</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+    <span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">&quot;Agg&quot;</span><span class="p">)</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuncFormatter</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">tensorboard.backend.event_processing.event_accumulator</span><span class="w"> </span><span class="kn">import</span> <span class="n">EventAccumulator</span>
+
+    <span class="n">event_file</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">log_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;events.out.tfevents.*&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">)</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">EventAccumulator</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">event_file</span><span class="p">),</span> <span class="n">size_guidance</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;scalars&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+    <span class="n">acc</span><span class="o">.</span><span class="n">Reload</span><span class="p">()</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">acc</span><span class="o">.</span><span class="n">Tags</span><span class="p">()[</span><span class="s2">&quot;scalars&quot;</span><span class="p">])</span>
+
+    <span class="c1"># Common NFE range for all panels (fitness curves end earlier once they reach 0 on a log scale).</span>
+    <span class="n">max_step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">step</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">available</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">acc</span><span class="o">.</span><span class="n">Scalars</span><span class="p">(</span><span class="n">tag</span><span class="p">))</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;font.size&quot;</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;pdf.fonttype&quot;</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">tags</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">log_scale</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">FIGURE_PANELS</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">tags</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">available</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="p">[(</span><span class="n">e</span><span class="o">.</span><span class="n">step</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">acc</span><span class="o">.</span><span class="n">Scalars</span><span class="p">(</span><span class="n">tag</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">log_scale</span><span class="p">:</span>
+                <span class="n">points</span> <span class="o">=</span> <span class="p">[(</span><span class="n">s</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">points</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>  <span class="c1"># log scale needs positive values</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">points</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">tag</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tags</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_step</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">FuncFormatter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">_</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">k&quot;</span> <span class="k">if</span> <span class="n">x</span> <span class="k">else</span> <span class="s2">&quot;0&quot;</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;NFE&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">Path</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">output_file</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">dimension</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">max_nfe</span> <span class="o">=</span> <span class="mi">10_000</span> <span class="o">*</span> <span class="n">dimension</span>  <span class="c1"># CEC-style budget: 10 000 x D</span>
+    <span class="n">n_workers</span> <span class="o">=</span> <span class="mi">4</span>                 <span class="c1"># number of worker processes</span>
+
+    <span class="c1"># Process-based evaluation pays off for computationally expensive objective</span>
+    <span class="c1"># functions; for a cheap function such as Rastrigin it mainly illustrates the API.</span>
+
+    <span class="n">params</span> <span class="o">=</span> <span class="n">JSOData</span><span class="p">(</span>
+        <span class="n">max_nfe</span><span class="o">=</span><span class="n">max_nfe</span><span class="p">,</span>
+        <span class="n">population_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">dimension</span><span class="o">=</span><span class="n">dimension</span><span class="p">,</span>
+        <span class="n">lb</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">5.12</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+        <span class="n">ub</span><span class="o">=</span><span class="p">[</span><span class="mf">5.12</span><span class="p">]</span> <span class="o">*</span> <span class="n">dimension</span><span class="p">,</span>
+        <span class="n">optimization_type</span><span class="o">=</span><span class="n">OptimizationType</span><span class="o">.</span><span class="n">MINIMIZATION</span><span class="p">,</span>
+        <span class="n">boundary_constraints_fun</span><span class="o">=</span><span class="n">BoundaryFixing</span><span class="o">.</span><span class="n">RANDOM</span><span class="p">,</span>
+        <span class="n">function</span><span class="o">=</span><span class="n">Rastrigin</span><span class="p">(),</span>
+        <span class="n">parallel_processing</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;process&quot;</span><span class="p">,</span> <span class="n">n_workers</span><span class="p">],</span>
+        <span class="n">show_plots</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Live monitoring: TensorBoard event files + per-epoch CSV logs.</span>
+    <span class="c1"># A timestamp in the experiment name keeps repeated runs separate in TensorBoard.</span>
+    <span class="n">experiment_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;jso_rastrigin_10d_</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y%m</span><span class="si">%d</span><span class="s1">_%H%M%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">tb_monitor</span> <span class="o">=</span> <span class="n">TensorBoardMonitor</span><span class="p">(</span>
+        <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;runs&quot;</span><span class="p">,</span>
+        <span class="n">experiment_name</span><span class="o">=</span><span class="n">experiment_name</span><span class="p">,</span>
+        <span class="n">every_nfe</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
+        <span class="n">flush_every</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">csv_monitor</span> <span class="o">=</span> <span class="n">CSVMonitor</span><span class="p">(</span>
+        <span class="n">log_dir</span><span class="o">=</span><span class="s2">&quot;runs_csv&quot;</span><span class="p">,</span>
+        <span class="n">experiment_name</span><span class="o">=</span><span class="n">experiment_name</span><span class="p">,</span>
+        <span class="n">every_nfe</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+    <span class="c1"># Run 1: TensorBoard monitor + SQLite storage every 10 000 NFE.</span>
+    <span class="n">jso</span> <span class="o">=</span> <span class="n">JSO</span><span class="p">(</span>
+        <span class="n">params</span><span class="p">,</span>
+        <span class="n">db_conn</span><span class="o">=</span><span class="s2">&quot;jso_rastrigin.db&quot;</span><span class="p">,</span>
+        <span class="n">db_auto_write</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">db_writing_interval</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
+        <span class="n">monitor</span><span class="o">=</span><span class="n">tb_monitor</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">jso</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;jSO run time: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Export results to CSV: full per-epoch history and the final result only.</span>
+    <span class="n">metrics_csv</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">save_metrics_to_csv</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;results&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;jso_rastrigin_metrics.csv&quot;</span><span class="p">)</span>
+    <span class="n">final_csv</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">save_final_result_to_csv</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;results&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;jso_rastrigin_final.csv&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Metrics saved to: </span><span class="si">{</span><span class="n">metrics_csv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Final result saved to: </span><span class="si">{</span><span class="n">final_csv</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Summary figure (vector PDF) built from the TensorBoard logs of run 1.</span>
+    <span class="n">figure</span> <span class="o">=</span> <span class="n">export_tensorboard_figure</span><span class="p">(</span><span class="n">tb_monitor</span><span class="o">.</span><span class="n">log_dir</span><span class="p">,</span> <span class="s2">&quot;results/jso_rastrigin_tensorboard.pdf&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Figure saved to: </span><span class="si">{</span><span class="n">figure</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Run 2: the same configuration monitored with CSVMonitor</span>
+    <span class="c1"># (general_metrics.csv and specific_metrics.csv in runs_csv/&lt;experiment_name&gt;).</span>
+    <span class="n">JSO</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">monitor</span><span class="o">=</span><span class="n">csv_monitor</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;To inspect the run, start: tensorboard --logdir=runs&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="constrained_optimization.html" class="btn btn-neutral float-left" title="Constrained Optimization" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parallel_benchmark.html" class="btn btn-neutral float-right" title="Parallel Evaluation Benchmark" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, DetPy Contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
