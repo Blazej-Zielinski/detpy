@@ -1,0 +1,16 @@
+# Normalize line endings: LF in the repository, native endings in the working tree
+* text=auto
+
+*.py text
+*.md text
+*.rst text
+*.txt text
+*.json text
+*.yml text
+*.cfg text
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.db binary

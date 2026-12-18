@@ -5,3 +5,18 @@ Notes.md
 test.py
 funkcje.py
 konfiguracje.py
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Sphinx build
+_build/
+
+# Outputs of examples
+runs/
+runs_csv/
+results/

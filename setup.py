@@ -13,7 +13,7 @@ setuptools.setup(
     package_data={
         "detpy": ["functions/functions_info/*.json"],
     },
-    version="3.0.1",
+    version="3.0.0",
     author="Szymon Ściegienny, Błażej Zieliński, Hubert Orlicki, Wojciech Książek, Damian Golonka, Konrad Groń, Jakub Opaliński",
     author_email="wojciech.ksiazek@pk.edu.pl",
     description="DetPy (Differential Evolution Tools): A Python toolbox for solving optimization problems "
@@ -25,13 +25,13 @@ setuptools.setup(
     long_description_content_type="text/markdown",
     url="https://github.com/Blazej-Zielinski/detpy",
     include_package_data=True,
-    license="GPLv3",
+    license="MIT",
     classifiers=[
         "Intended Audience :: Developers",
         "Intended Audience :: Education",
         "Intended Audience :: Information Technology",
         "Intended Audience :: Science/Research",
-        "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+        "License :: OSI Approved :: MIT License",
         "Natural Language :: English",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3.9",

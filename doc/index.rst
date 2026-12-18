@@ -17,24 +17,34 @@ Zieliński, B., Ściegienny, S., Orlicki, H., & Książek, W. (2025).
 SoftwareX, 29, 102014.
 https://doi.org/10.1016/j.softx.2024.102014
 
-@article{Zielinski2025DetPy,
-  title   = {DetPy (Differential Evolution Tools): A Python toolbox for solving optimization problems using differential evolution},
-  author  = {Zieliński, Błażej and Ściegienny, Szymon and Orlicki, Hubert and Książek, Wojciech},
-  journal = {SoftwareX},
-  volume  = {29},
-  pages   = {102014},
-  year    = {2025},
-  doi     = {10.1016/j.softx.2024.102014}
-}
+.. code-block:: bibtex
+
+   @article{Zielinski2025DetPy,
+     title   = {DetPy (Differential Evolution Tools): A Python toolbox for solving optimization problems using differential evolution},
+     author  = {Zieliński, Błażej and Ściegienny, Szymon and Orlicki, Hubert and Książek, Wojciech},
+     journal = {SoftwareX},
+     volume  = {29},
+     pages   = {102014},
+     year    = {2025},
+     doi     = {10.1016/j.softx.2024.102014}
+   }
 
 Groń, K., Golonka, D., & Książek, W. (2026).
-*DetPy 2.0: Extending the DetPy library with advanced differential evolution algorithms, monitoring, and parallelism.*
+*Version [2.0.0] - DetPy (Differential evolution tools): A python toolbox for solving optimization problems using differential evolution.*
+SoftwareX, 33, 102509.
+https://doi.org/10.1016/j.softx.2026.102509
 
-@article{Gron2026DetPy2,
-  title   = {DetPy 2.0: Extending the DetPy library with advanced differential evolution algorithms, monitoring, and parallelism},
-  author  = {Groń, Konrad and Golonka, Dawid and Książek, Wojciech},
-  year    = {2026}
-}
+.. code-block:: bibtex
+
+   @article{Gron2026DetPy,
+     title   = {Version [2.0.0] - DetPy (Differential evolution tools): A python toolbox for solving optimization problems using differential evolution},
+     author  = {Groń, Konrad and Golonka, Damian and Książek, Wojciech},
+     journal = {SoftwareX},
+     volume  = {33},
+     pages   = {102509},
+     year    = {2026},
+     doi     = {10.1016/j.softx.2026.102509}
+   }
 
 ===================================
 

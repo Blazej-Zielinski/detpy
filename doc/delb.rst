@@ -3,10 +3,11 @@ DELB
 
 DELB (Differential evolution with localization using the best vector)
 
-.. automodule:: DET.DETAlgs.delb
+.. autoclass:: DETAlgs.delb.DELB
    :members:
    :undoc-members:
    :inherited-members:
+   :show-inheritance:
 
 .. autoclass:: detpy.DETAlgs.data.alg_data.DELBData
    :members:

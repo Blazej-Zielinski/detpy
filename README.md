@@ -138,7 +138,7 @@ params = DEData(
 
 algorithm = DE(params)
 results = algorithm.run()
-print(f"Best fitness: {results.best_fitness}")
+print(f"Best fitness: {results.best_solution.fitness_value}")
 ```
 
 # Example — SADE with Database and Parallel Processing
@@ -398,7 +398,7 @@ tensorboard --logdir=tb_logs
 27. Tetsuyuki Takahama and Setsuko Sakai, *Efficient Constrained Optimization by the ε Constrained Rank-Based Differential Evolution*. IEEE Congress on Evolutionary Computation, 2012
 28. Tetsuyuki Takahama and Setsuko Sakai, *Epsilon Constrained Differential Evolution with Dynamic ε-Level Control*. Chakraborty, U.K. (eds) Advances in Differential Evolution. Studies in Computational Intelligence, vol 143. Springer, Berlin, Heidelberg, 2008
 29. Petr Bujok, Josef Tvrdík, Radka Poláková *Evaluating the performance of SHADE with competing strategies on CEC 2014 single-parameter test suite* IEEE Congress on Evolutionary Computation, 2016 
-30. Petr Bujok, Josef Tvrdík, Radka Poláková *L-SHADE with Competing Strategies Applied to CEC2015 Learning-based Test Suite* IEEE Congress on Evolutionary Computation, 2016 
+30. Radka Poláková, Josef Tvrdík, Petr Bujok *L-SHADE with Competing Strategies Applied to CEC2015 Learning-based Test Suite* IEEE Congress on Evolutionary Computation, 2016 
 31. Cheng, J., Pan, Z., Liang, H., Gao, Z., Gao, J. *Differential evolution algorithm with fitness and diversity ranking-based mutation operator*. Swarm and Evolutionary Computation, vol. 61, 100816, 2021.
 32. Janez Brest, Mirjam Sepesy Maučec, Borko Boškovič. *iL-SHADE: Improved L-SHADE algorithm for single objective real-parameter optimization*. IEEE Congress on Evolutionary Computation (CEC), 2016.
 33. Janez Brest, Mirjam Sepesy Maučec, Borko Boškovič. *Single objective real-parameter optimization: Algorithm jSO*. IEEE Congress on Evolutionary Computation (CEC), 2017.
@@ -407,6 +407,9 @@ tensorboard --logdir=tb_logs
 36. Petr Bujok. *Progressive archive in adaptive jSO algorithm*. Mathematics, vol. 12, no. 16, 2534, 2024. https://doi.org/10.3390/math12162534
 37. Petr Bujok, Radka Poláková. *Eigenvector crossover in the efficient jSO algorithm*. MENDEL Soft Computing Journal, vol. 25, no. 1, pp. 65–72, 2019. https://doi.org/10.13164/mendel.2019.1.065
 38. Noor H. Awad, Mostafa Z. Ali, Ponnuthurai N. Suganthan. *Ensemble sinusoidal differential covariance matrix adaptation with Euclidean neighborhood for solving CEC2017 benchmark problems*. IEEE Congress on Evolutionary Computation (CEC), 2017.
+# License
+DetPy is released under the MIT License. See the [LICENSE](LICENSE) file for details.
+
 # Documentation
 Full documentation is available: https://blazej-zielinski.github.io/detpy/
 
